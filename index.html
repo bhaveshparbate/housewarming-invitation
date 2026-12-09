@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#3b0b19" />
+    <meta name="theme-color" content="#405d3d" />
     <meta
       name="description"
       content="You are cordially invited to the Griha Pravesh ceremony of Bhavesh Parbate & Family on 12 December 2026."
@@ -1539,6 +1539,424 @@
         .garland-left, .garland-right { font-size: 15px; }
       }
 
+
+      /* ==========================================
+         HOUSEWARMING CELEBRATION DESIGN POLISH
+         Floral, welcoming, elegant and coordinated with sage/ivory.
+      ========================================== */
+
+      .frame {
+        padding: 13px;
+        border-radius: 28px;
+        background:
+          linear-gradient(145deg, rgba(140, 166, 126, .96), rgba(45, 73, 49, .99));
+        border: 1px solid rgba(239, 229, 194, .92);
+        box-shadow:
+          0 28px 85px rgba(14, 32, 17, .42),
+          0 0 0 5px rgba(224, 232, 211, .10),
+          0 0 36px rgba(232, 223, 186, .18);
+      }
+
+      .inner {
+        overflow: hidden;
+        padding: 34px 24px 30px;
+        border-radius: 19px;
+        border: 1px solid rgba(239, 231, 203, .72);
+        background:
+          radial-gradient(ellipse at 50% 0%, rgba(249, 247, 229, .12), transparent 45%),
+          linear-gradient(180deg, rgba(255,255,255,.035), rgba(21,48,27,.08));
+      }
+
+      .inner::before,
+      .inner::after {
+        content: "❀  ✿  ❀";
+        position: absolute;
+        color: rgba(236, 220, 226, .82);
+        font-size: 16px;
+        letter-spacing: 7px;
+        pointer-events: none;
+        text-shadow: 0 0 12px rgba(255,255,255,.22);
+      }
+
+      .inner::before { top: 17px; left: 50%; transform: translateX(-50%); }
+      .inner::after { bottom: 15px; left: 50%; transform: translateX(-50%); }
+
+      .floral-canopy {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: clamp(7px, 3vw, 17px);
+        margin: 2px auto 7px;
+        color: #e9dce9;
+        font-size: clamp(18px, 4vw, 25px);
+        text-shadow: 0 0 10px rgba(255,255,255,.45), 0 2px 4px rgba(30,55,34,.22);
+      }
+
+      .floral-canopy span:nth-child(2),
+      .floral-canopy span:nth-child(4) {
+        color: #f4e9cf;
+        transform: translateY(5px);
+        font-size: 1.18em;
+      }
+
+      .home-emblem {
+        width: min(190px, 55%);
+        margin: 5px auto 0;
+        color: #e6d6a8;
+        filter: drop-shadow(0 3px 8px rgba(13,35,18,.25));
+        opacity: .96;
+      }
+
+      .home-emblem svg {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .auspicious-ribbon {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        margin: 9px auto 4px;
+        padding: 7px 19px;
+        border: 1px solid rgba(234, 221, 179, .62);
+        border-radius: 999px;
+        color: #f5e8c5;
+        background: linear-gradient(90deg, rgba(241,232,202,.04), rgba(241,232,202,.14), rgba(241,232,202,.04));
+        font-family: "Noto Serif Devanagari", serif;
+        font-size: 15px;
+        letter-spacing: .5px;
+        box-shadow: 0 0 18px rgba(238,224,185,.08);
+      }
+
+      .auspicious-ribbon span {
+        color: #e7d39c;
+        font-size: 13px;
+      }
+
+      .family-caption {
+        max-width: 380px;
+        margin: -1px auto 5px;
+        color: #e9e4ce;
+        font-size: 14px;
+        font-style: italic;
+        letter-spacing: .35px;
+      }
+
+      .detail {
+        position: relative;
+        overflow: hidden;
+        padding: 19px 13px;
+        border: 1px solid rgba(231, 218, 174, .58);
+        border-radius: 17px;
+        background:
+          linear-gradient(145deg, rgba(249,247,229,.13), rgba(255,255,255,.035));
+        box-shadow:
+          0 9px 25px rgba(15, 35, 18, .12),
+          inset 0 1px rgba(255,255,255,.08);
+      }
+
+      .detail::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto;
+        height: 3px;
+        background: linear-gradient(90deg, transparent, rgba(238,224,184,.75), transparent);
+      }
+
+      .detail .label {
+        font-size: 10px;
+        letter-spacing: 2px;
+      }
+
+      .detail .value {
+        font-size: 18px;
+        line-height: 1.55;
+        font-weight: 600;
+      }
+
+      .detail.address .value {
+        font-size: 17px;
+      }
+
+      .countdown {
+        max-width: 470px;
+        margin: 20px auto 25px;
+      }
+
+      .unit {
+        border-radius: 14px;
+        padding: 13px 6px;
+        backdrop-filter: blur(5px);
+      }
+
+      .unit strong {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 31px;
+      }
+
+      .actions {
+        max-width: 490px;
+        margin: 23px auto 10px;
+      }
+
+      .actions .btn {
+        min-height: 49px;
+        padding: 13px 19px;
+        border-radius: 13px;
+        font-weight: 700;
+        letter-spacing: .15px;
+      }
+
+      .closing-florals {
+        margin: 19px auto 4px;
+        color: #e8d8e8;
+        font-size: 25px;
+        letter-spacing: 7px;
+        text-shadow: 0 0 13px rgba(255,255,255,.25);
+      }
+
+      .footer {
+        padding-top: 7px;
+        line-height: 1.8;
+      }
+
+      .footer strong {
+        font-size: 21px;
+        letter-spacing: .3px;
+      }
+
+      @media (max-width: 600px) {
+        .page {
+          width: calc(100% - 16px);
+          margin: 12px auto calc(86px + env(safe-area-inset-bottom));
+        }
+
+        .frame { padding: 7px; border-radius: 21px; }
+        .inner { padding: 28px 12px 26px; border-radius: 15px; }
+        .home-emblem { width: min(160px, 52%); }
+        .auspicious-ribbon { font-size: 14px; padding: 7px 14px; }
+        .family-caption { font-size: 13px; line-height: 1.5; }
+        .detail { padding: 14px 7px; border-radius: 13px; }
+        .detail .value { font-size: 15px; }
+        .detail.address .value { font-size: 15px; }
+        .unit { padding: 10px 2px; border-radius: 10px; }
+        .unit strong { font-size: 24px; }
+        .actions { display: grid; grid-template-columns: 1fr; gap: 9px; }
+        .actions .btn { width: 100%; min-height: 49px; }
+        .footer strong { font-size: 19px; }
+        .inner::before, .inner::after { font-size: 12px; letter-spacing: 4px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .detail, .btn, .particle { transition: none !important; animation: none !important; }
+      }
+
+    
+      /* ==========================================
+         GENERATED FLORAL INVITATION BACKGROUND
+         The entrance remains animated; this artwork is revealed after the doors open.
+      ========================================== */
+      .frame {
+        padding: 9px;
+        border: 1px solid #c7ad72;
+        border-radius: 22px;
+        background: linear-gradient(145deg, #f8f1df, #d8c99f);
+        box-shadow: 0 22px 65px rgba(43, 54, 34, .24), 0 0 0 4px rgba(255,255,255,.24);
+      }
+
+      .inner {
+        color: #35472e;
+        border: 1px solid rgba(166, 139, 79, .62);
+        background-color: #fff9eb;
+        background-image:
+          linear-gradient(rgba(255, 251, 239, .12), rgba(255, 251, 239, .12)),
+          url("./assets/invitation-background.jpg");
+        background-position: center top;
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        box-shadow: inset 0 0 0 5px rgba(255,255,255,.20);
+      }
+
+      .inner::before,
+      .inner::after {
+        color: rgba(154, 126, 65, .72);
+        text-shadow: 0 1px 5px rgba(255,255,255,.8);
+      }
+
+      .corner, .motif, .lotus, .closing-florals {
+        color: #a8894b;
+        text-shadow: 0 1px 5px rgba(255,255,255,.9), 0 0 12px rgba(189,157,91,.24);
+      }
+
+      .home-emblem { color: #9c8046; }
+      .auspicious-ribbon {
+        color: #526d43;
+        border-color: rgba(173, 145, 83, .62);
+        background: rgba(255, 252, 239, .78);
+        box-shadow: 0 3px 14px rgba(117, 95, 52, .08);
+      }
+      .auspicious-ribbon span { color: #a8894b; }
+
+      .om {
+        color: #4c6840;
+        text-shadow: 0 1px 7px rgba(255,255,255,.9);
+      }
+
+      .eyebrow { color: #75804d; }
+
+      h1 {
+        color: #3f5935;
+        background: none;
+        -webkit-text-fill-color: currentColor;
+        filter: none;
+        text-shadow: 0 2px 8px rgba(255,255,255,.7);
+      }
+
+      h2, .name {
+        color: #435d39;
+        text-shadow: 0 1px 8px rgba(255,255,255,.85);
+      }
+
+      p, .intro, .family-caption {
+        color: #4b5140;
+        text-shadow: 0 1px 5px rgba(255,255,255,.88);
+      }
+
+      .family-caption { color: #68704f; }
+
+      .rule {
+        background: linear-gradient(90deg, transparent, #b59a60, transparent);
+        box-shadow: 0 1px 5px rgba(255,255,255,.75);
+      }
+
+      .detail {
+        border: 1px solid rgba(174, 148, 91, .72);
+        background: rgba(255, 253, 243, .82);
+        box-shadow: 0 6px 18px rgba(74, 75, 49, .08), inset 0 1px rgba(255,255,255,.8);
+        backdrop-filter: blur(3px);
+      }
+      .detail::before {
+        background: linear-gradient(90deg, transparent, rgba(180,151,89,.7), transparent);
+      }
+      .detail .label { color: #7b8252; }
+      .detail .value { color: #384a32; }
+
+      .unit {
+        border-color: rgba(174, 148, 91, .78);
+        background: rgba(255, 253, 243, .86);
+        box-shadow: 0 5px 16px rgba(74,75,49,.08), inset 0 1px rgba(255,255,255,.9);
+      }
+      .unit strong { color: #435d39; text-shadow: none; }
+      .unit span { color: #77754f; }
+
+      .btn {
+        color: #fffdf3;
+        border-color: #a58a51;
+        background: linear-gradient(135deg, #7f986e, #4e6b45);
+        box-shadow: 0 5px 16px rgba(63,83,49,.2), inset 0 1px rgba(255,255,255,.3);
+      }
+      .btn.secondary {
+        color: #50683f;
+        border-color: #a58a51;
+        background: rgba(255, 253, 243, .88);
+      }
+      .btn.secondary:hover {
+        color: #fffdf3;
+        background: #617d55;
+      }
+
+      .footer { color: #596348; }
+      .footer strong { color: #405b36; text-shadow: 0 1px 5px rgba(255,255,255,.9); }
+
+      @media (max-width: 600px) {
+        .frame { padding: 6px; border-radius: 17px; }
+        .inner { background-size: 100% 100%; }
+        .detail, .unit { backdrop-filter: none; }
+      }
+
+    
+      /* User-provided floral stationery background for the invitation card */
+      .frame {
+        background: linear-gradient(145deg, #526b48, #263f2d);
+        border: 1px solid #c4a96d;
+        box-shadow: 0 22px 65px rgba(27, 44, 28, .25), 0 0 0 4px rgba(255,255,255,.16);
+      }
+
+      .inner {
+        background-color: #fff8e9;
+        background-image:
+          linear-gradient(rgba(255, 250, 238, .10), rgba(255, 250, 238, .10)),
+          url("./assets/invitation-background.jpg");
+        background-position: center center;
+        background-repeat: no-repeat;
+        background-size: 100% 100%;
+        border-color: rgba(174, 145, 82, .72);
+        color: #3f5736;
+      }
+
+      .inner::before, .inner::after {
+        color: rgba(157, 127, 67, .72);
+        text-shadow: 0 1px 5px rgba(255,255,255,.85);
+      }
+
+      .corner, .motif, .lotus, .closing-florals {
+        color: #a8894b;
+        text-shadow: 0 1px 5px rgba(255,255,255,.9);
+      }
+
+      .home-emblem { color: #9c8046; }
+      .auspicious-ribbon {
+        color: #526d43;
+        border-color: rgba(173,145,83,.62);
+        background: rgba(255,252,239,.78);
+      }
+      .om, h1, h2, .name, .footer, .footer strong {
+        color: #405b36;
+        text-shadow: 0 1px 6px rgba(255,255,255,.82);
+      }
+      h1 {
+        background: none;
+        -webkit-text-fill-color: currentColor;
+        filter: none;
+      }
+      .eyebrow { color: #78804f; }
+      p, .intro, .family-caption {
+        color: #4b5140;
+        text-shadow: 0 1px 5px rgba(255,255,255,.9);
+      }
+      .rule {
+        background: linear-gradient(90deg, transparent, #b59a60, transparent);
+      }
+      .detail {
+        background: rgba(255,253,243,.86);
+        border-color: rgba(174,148,91,.72);
+        box-shadow: 0 6px 18px rgba(74,75,49,.08);
+      }
+      .detail .label { color: #7b8252; }
+      .detail .value { color: #384a32; }
+      .unit {
+        background: rgba(255,253,243,.88);
+        border-color: rgba(174,148,91,.78);
+      }
+      .unit strong { color: #435d39; text-shadow: none; }
+      .unit span { color: #77754f; }
+      .btn {
+        color: #fffdf3;
+        border-color: #a58a51;
+        background: linear-gradient(135deg, #7f986e, #4e6b45);
+      }
+      .btn.secondary {
+        color: #50683f;
+        border-color: #a58a51;
+        background: rgba(255,253,243,.92);
+      }
+      .footer { color: #596348; }
+
+      @media (max-width: 600px) {
+        .inner { background-size: 100% 100%; }
+      }
+
     </style>
   </head>
 
@@ -1611,7 +2029,26 @@
           <span class="corner bottom-left">✦</span>
           <span class="corner bottom-right">✦</span>
 
+          <div class="floral-canopy" aria-hidden="true">
+            <span>❀</span><span>✿</span><span>❀</span><span>✽</span><span>❀</span>
+          </div>
+
           <div class="motif">✦ ❁ ✦ ❁ ✦</div>
+
+          <div class="home-emblem" aria-hidden="true">
+            <svg viewBox="0 0 180 112" role="img" aria-label="Illustration of a welcoming home">
+              <path d="M25 52 L90 10 L155 52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M38 48 V99 H142 V48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
+              <path d="M73 99 V65 Q90 45 107 65 V99" fill="none" stroke="currentColor" stroke-width="3"/>
+              <circle cx="99" cy="81" r="2" fill="currentColor"/>
+              <path d="M20 54 Q42 67 62 54 Q90 70 118 54 Q139 67 160 54" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M20 54 l-5 -8 m5 8 l7 -8 M62 54 l-5 -8 m5 8 l7 -8 M118 54 l-5 -8 m5 8 l7 -8 M160 54 l-5 -8 m5 8 l7 -8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+              <path d="M53 99 V76 H67 V99 M113 99 V76 H127 V99" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M82 27 q8 -9 16 0 q-8 9 -16 0" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            </svg>
+          </div>
+
+          <div class="auspicious-ribbon"><span>✧</span> शुभ गृहप्रवेश <span>✧</span></div>
 
           <div class="om">॥ श्री गणेशाय नमः ॥</div>
 
@@ -1633,6 +2070,7 @@
           </p>
 
           <div class="name">Bhavesh Parbate &amp; Family</div>
+          <div class="family-caption">cordially invite you to share in the joy of their new home</div>
 
           <div class="rule"></div>
 
@@ -1732,6 +2170,7 @@
             <span class="small"> We look forward to welcoming you. </span>
           </p>
 
+          <div class="closing-florals" aria-hidden="true">❀　✿　❀</div>
           <div class="motif">॥ शुभम भवतु ॥</div>
 
           <div class="footer">
