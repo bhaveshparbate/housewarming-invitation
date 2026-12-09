@@ -867,6 +867,334 @@
         }
       }
 
+
+
+      /* ==========================================
+         MOBILE-FIRST POLISH
+         Keeps the royal look while improving small screens.
+      ========================================== */
+
+      html {
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+      }
+
+      body {
+        min-width: 320px;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      img, iframe, video {
+        max-width: 100%;
+      }
+
+      button, a {
+        touch-action: manipulation;
+      }
+
+      @media (max-width: 600px) {
+        body {
+          background-attachment: scroll;
+        }
+
+        .page {
+          width: calc(100% - 20px);
+          margin: 10px auto calc(82px + env(safe-area-inset-bottom));
+        }
+
+        .frame {
+          padding: 7px;
+          border-radius: 19px;
+        }
+
+        .inner {
+          padding: 25px 13px 27px;
+          border-radius: 14px;
+        }
+
+        .motif {
+          font-size: 20px;
+          letter-spacing: 5px;
+          margin: 7px 0;
+        }
+
+        .om {
+          font-size: clamp(25px, 7vw, 32px);
+          line-height: 1.55;
+          margin: 10px 0 4px;
+        }
+
+        .eyebrow {
+          font-size: 10px;
+          letter-spacing: 1.8px;
+          line-height: 1.6;
+        }
+
+        h1 {
+          font-size: clamp(39px, 12vw, 54px);
+          line-height: 1.25;
+          margin: 12px 0 2px;
+        }
+
+        h2 {
+          font-size: clamp(21px, 6vw, 27px);
+          line-height: 1.4;
+        }
+
+        p {
+          font-size: 16px;
+          line-height: 1.75;
+        }
+
+        .intro {
+          max-width: 36ch;
+          margin: 14px auto;
+        }
+
+        .name {
+          font-size: clamp(23px, 7vw, 29px);
+          line-height: 1.35;
+          margin: 16px 0 7px;
+        }
+
+        .rule {
+          width: 88%;
+          margin: 19px auto;
+        }
+
+        .lotus {
+          margin: 14px 0;
+        }
+
+        /* Event cards: balanced two-column layout */
+        .details {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 9px;
+          width: 100%;
+          margin: 19px auto;
+        }
+
+        .detail {
+          min-width: 0;
+          padding: 13px 8px;
+          border-radius: 12px;
+        }
+
+        .detail .label {
+          font-size: 9px;
+          letter-spacing: 1.25px;
+          line-height: 1.5;
+        }
+
+        .detail .value {
+          font-size: 15px;
+          line-height: 1.5;
+          margin-top: 6px;
+          overflow-wrap: anywhere;
+        }
+
+        .detail.address {
+          grid-column: 1 / -1;
+          padding: 14px 10px;
+        }
+
+        .detail.address .value {
+          font-size: 16px;
+        }
+
+        /* Keep all four countdown units on one line */
+        .countdown {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 7px;
+          width: 100%;
+          margin: 17px auto 20px;
+        }
+
+        .unit {
+          width: auto;
+          min-width: 0;
+          padding: 11px 3px 10px;
+          border-radius: 10px;
+        }
+
+        .unit strong {
+          font-size: clamp(19px, 6vw, 25px);
+          line-height: 1.2;
+        }
+
+        .unit span {
+          display: block;
+          font-size: 8px;
+          letter-spacing: .7px;
+          margin-top: 4px;
+        }
+
+        /* Full-width, easy-to-tap action buttons */
+        .actions {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 10px;
+          width: 100%;
+          margin: 20px auto 10px;
+        }
+
+        .actions .btn {
+          width: 100%;
+          min-height: 50px;
+          padding: 13px 16px;
+          border-radius: 13px;
+          font-size: 14px;
+        }
+
+        .footer {
+          font-size: 16px;
+          margin-top: 20px;
+        }
+
+        /* Music control respects iPhone/Android safe areas */
+        .music-btn {
+          position: fixed;
+          right: 14px;
+          bottom: calc(14px + env(safe-area-inset-bottom));
+          z-index: 8;
+          min-height: 48px;
+          padding: 12px 17px;
+          border-radius: 999px;
+          font-size: 13px;
+          box-shadow:
+            0 7px 24px rgba(0,0,0,.4),
+            0 0 18px rgba(223,189,121,.3);
+        }
+
+        /* Intro fits small phones and landscape screens */
+        #introScreen {
+          min-height: 100vh;
+          min-height: 100dvh;
+          padding:
+            max(16px, env(safe-area-inset-top))
+            16px
+            max(16px, env(safe-area-inset-bottom));
+          overflow-y: auto;
+          overscroll-behavior: contain;
+        }
+
+        .envelope {
+          width: min(100%, 390px);
+          padding: clamp(23px, 7vw, 34px) 19px;
+          border-radius: 19px;
+          margin: auto;
+        }
+
+        .seal {
+          width: 72px;
+          height: 72px;
+          font-size: 33px;
+          margin: 17px auto;
+        }
+
+        .envelope h2 {
+          font-size: clamp(21px, 6vw, 25px);
+          line-height: 1.5;
+        }
+
+        .envelope p {
+          font-size: 15px;
+          line-height: 1.7;
+        }
+
+        .open-btn {
+          width: 100%;
+          min-height: 52px;
+          margin: 15px auto 7px;
+          border-radius: 14px;
+          font-size: 15px;
+        }
+
+        .corner {
+          font-size: 19px;
+        }
+
+        .top-left { top: 7px; left: 8px; }
+        .top-right { top: 7px; right: 8px; }
+        .bottom-left { bottom: 7px; left: 8px; }
+        .bottom-right { bottom: 7px; right: 8px; }
+
+        /* Fewer expensive visual effects on phones */
+        body::before,
+        body::after {
+          width: 210px;
+          height: 210px;
+          filter: blur(55px);
+          opacity: .16;
+        }
+
+        .particle {
+          box-shadow: 0 0 7px #ffe6a8, 0 0 13px rgba(223,189,121,.65);
+        }
+      }
+
+      @media (max-width: 360px) {
+        .page {
+          width: calc(100% - 14px);
+        }
+
+        .inner {
+          padding-left: 10px;
+          padding-right: 10px;
+        }
+
+        .details {
+          gap: 7px;
+        }
+
+        .detail .value {
+          font-size: 14px;
+        }
+
+        .unit {
+          padding-left: 2px;
+          padding-right: 2px;
+        }
+
+        .unit strong {
+          font-size: 19px;
+        }
+
+        .unit span {
+          font-size: 7px;
+          letter-spacing: .45px;
+        }
+      }
+
+      @media (max-height: 650px) and (max-width: 600px) {
+        #introScreen {
+          align-items: flex-start;
+        }
+
+        .envelope {
+          margin: 10px auto;
+        }
+
+        .seal {
+          width: 62px;
+          height: 62px;
+          margin: 12px auto;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .particle {
+          display: none;
+        }
+
+        body::before,
+        body::after {
+          animation: none !important;
+        }
+      }
+
     </style>
   </head>
 
