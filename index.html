@@ -3,403 +3,143 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#405d3d" />
-    <meta
-      name="description"
-      content="You are cordially invited to the Griha Pravesh ceremony of Bhavesh Parbate & Family on 12 December 2026."
-    />
+    <meta name="theme-color" content="#2a4a30" />
+    <meta name="description" content="You are cordially invited to the Griha Pravesh ceremony of Bhavesh Parbate & Family on 12 December 2026." />
     <title>गृहप्रवेश निमंत्रण | Bhavesh Parbate & Family</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif+Devanagari:wght@400;500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet" />
+
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Serif+Devanagari:wght@400;500;600;700&display=swap");
-
+      /* ─────────────────────────────────────────────
+         DESIGN TOKENS
+      ───────────────────────────────────────────── */
       :root {
-        --maroon: #4b1020;
-        --deep: #210710;
-        --gold: #dfbd79;
-        --light-gold: #f8e5b4;
-        --cream: #fff7e8;
+        --forest:      #1e3d27;
+        --forest-mid:  #2d5438;
+        --forest-lt:   #4a7a55;
+        --sage:        #7a9e7e;
+        --sage-lt:     #b8d4bb;
+        --ivory:       #fdf8ee;
+        --ivory-warm:  #faf3e0;
+        --cream:       #f5edd8;
+        --gold:        #c9a84c;
+        --gold-lt:     #e8cc82;
+        --gold-pale:   #f4e4b0;
+        --gold-deep:   #9e7a30;
+        --text-dark:   #2c3d2a;
+        --text-mid:    #4a5c3f;
+        --text-soft:   #6b7a5a;
+        --shadow:      rgba(10, 28, 15, 0.45);
+        --r-card:      22px;
+        --r-inner:     16px;
+        --r-pill:      999px;
+        --r-btn:       12px;
+        --transition:  0.28s ease;
       }
 
-      * {
-        box-sizing: border-box;
-      }
+      /* ─────────────────────────────────────────────
+         RESET & BASE
+      ───────────────────────────────────────────── */
+      *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
       html {
         scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
       }
 
       body {
-        margin: 0;
         min-height: 100vh;
-        color: var(--cream);
-        font-family: "Cormorant Garamond", "Noto Serif Devanagari", serif;
-        background: radial-gradient(
-          ellipse at top,
-          #873344 0%,
-          #4b1020 42%,
-          #210710 100%
-        );
+        font-family: "Cormorant Garamond", "Noto Serif Devanagari", Georgia, serif;
+        font-size: 17px;
+        color: var(--text-dark);
+        background:
+          radial-gradient(ellipse at 15% 10%, rgba(120, 180, 130, 0.18) 0%, transparent 38%),
+          radial-gradient(ellipse at 85% 80%, rgba(90, 140, 100, 0.14) 0%, transparent 32%),
+          linear-gradient(160deg, #0f2416 0%, #1e3d27 35%, #2d5438 65%, #152a1c 100%);
+        background-attachment: fixed;
         overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
 
-      button,
-      a {
-        font: inherit;
+      /* Ambient glow blobs */
+      body::before, body::after {
+        content: "";
+        position: fixed;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 0;
+        filter: blur(80px);
+        animation: ambientDrift 14s ease-in-out infinite alternate;
+      }
+      body::before {
+        width: 380px; height: 380px;
+        top: -60px; left: -120px;
+        background: radial-gradient(circle, rgba(100, 180, 115, 0.22), transparent 70%);
+      }
+      body::after {
+        width: 300px; height: 300px;
+        bottom: -40px; right: -100px;
+        background: radial-gradient(circle, rgba(201, 168, 76, 0.18), transparent 70%);
+        animation-delay: -7s;
       }
 
-      button {
-        -webkit-tap-highlight-color: transparent;
+      @keyframes ambientDrift {
+        from { transform: translate(0, 0) scale(0.9); opacity: 0.6; }
+        to   { transform: translate(30px, -20px) scale(1.1); opacity: 1; }
       }
 
-      .page {
-        width: min(100% - 24px, 720px);
-        margin: 24px auto 40px;
-        opacity: 0;
-        transform: translateY(25px);
-        transition:
-          opacity 1.2s ease,
-          transform 1.2s ease;
-      }
+      img, video { max-width: 100%; display: block; }
+      button, a { font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+      button { background: none; border: none; }
 
-      .page.show {
-        opacity: 1;
-        transform: translateY(0);
-      }
-
-      /* Golden particles */
-
+      /* ─────────────────────────────────────────────
+         PARTICLES
+      ───────────────────────────────────────────── */
       .particles {
         position: fixed;
         inset: 0;
-        overflow: hidden;
         pointer-events: none;
-        z-index: 2;
+        z-index: 1;
+        overflow: hidden;
       }
 
       .particle {
         position: absolute;
-        bottom: -20px;
-        width: 4px;
-        height: 4px;
-        background: var(--gold);
+        bottom: -12px;
+        width: 3px; height: 3px;
         border-radius: 50%;
-        box-shadow: 0 0 12px var(--gold);
+        background: var(--gold-lt);
+        box-shadow: 0 0 6px var(--gold-lt), 0 0 14px rgba(201, 168, 76, 0.6);
         opacity: 0;
         animation: floatUp linear infinite;
       }
 
       @keyframes floatUp {
-        0% {
-          transform: translateY(0) scale(0.5);
-          opacity: 0;
-        }
-        15% {
-          opacity: 0.7;
-        }
-        85% {
-          opacity: 0.4;
-        }
-        100% {
-          transform: translateY(-110vh) scale(1.2);
-          opacity: 0;
-        }
+        0%   { transform: translateY(0) scale(0.4); opacity: 0; }
+        12%  { opacity: 0.8; }
+        88%  { opacity: 0.3; }
+        100% { transform: translateY(-105vh) scale(1.3); opacity: 0; }
       }
 
-      /* Invitation frame */
-
-      .frame {
-        position: relative;
-        padding: 12px;
-        border: 1px solid rgba(223, 189, 121, 0.85);
-        border-radius: 24px;
-        background: linear-gradient(145deg, #681b30, #2b0914);
-        box-shadow:
-          0 25px 80px #0009,
-          0 0 30px #dfbd7912;
-      }
-
-      .inner {
-        position: relative;
-        padding: 35px 22px;
-        text-align: center;
-        border: 1px solid rgba(223, 189, 121, 0.55);
-        border-radius: 17px;
-      }
-
-      .corner {
-        position: absolute;
-        color: var(--gold);
-        font-size: 25px;
-      }
-
-      .top-left {
-        top: 8px;
-        left: 12px;
-      }
-      .top-right {
-        top: 8px;
-        right: 12px;
-      }
-      .bottom-left {
-        bottom: 8px;
-        left: 12px;
-      }
-      .bottom-right {
-        bottom: 8px;
-        right: 12px;
-      }
-
-      .motif {
-        color: var(--gold);
-        font-size: 25px;
-        letter-spacing: 9px;
-        margin: 8px 0;
-      }
-
-      .om {
-        font-family: "Noto Serif Devanagari", serif;
-        font-size: 35px;
-        color: var(--light-gold);
-        margin: 15px 0 5px;
-        text-shadow: 0 0 20px #dfbd7955;
-      }
-
-      .eyebrow {
-        font-size: 12px;
-        letter-spacing: 3px;
-        text-transform: uppercase;
-        color: var(--gold);
-      }
-
-      h1 {
-        font-family: "Noto Serif Devanagari", serif;
-        font-size: clamp(40px, 9vw, 65px);
-        font-weight: 500;
-        color: var(--light-gold);
-        margin: 18px 0 3px;
-        text-shadow: 0 4px 25px #0005;
-      }
-
-      h2 {
-        font-size: clamp(24px, 5vw, 33px);
-        color: var(--light-gold);
-        font-weight: 500;
-        margin: 8px 0;
-      }
-
-      p {
-        font-size: 17px;
-        line-height: 1.8;
-        color: #fff1dc;
-        margin: 12px 0;
-      }
-
-      .name {
-        font-size: clamp(25px, 6vw, 34px);
-        color: #ffe5ad;
-        font-weight: 600;
-        margin: 20px 0 8px;
-      }
-
-      .rule {
-        width: min(90%, 390px);
-        height: 1px;
-        margin: 24px auto;
-        background: linear-gradient(
-          90deg,
-          transparent,
-          var(--gold),
-          transparent
-        );
-      }
-
-      .intro {
-        max-width: 520px;
-        margin: 18px auto;
-      }
-
-      .lotus {
-        font-size: 27px;
-        color: var(--gold);
-        margin: 20px 0;
-      }
-
-      /* Details */
-
-      .details {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 13px;
-        max-width: 510px;
-        margin: 25px auto;
-      }
-
-      .detail {
-        padding: 17px 10px;
-        border: 1px solid #dfbd7955;
-        border-radius: 14px;
-        background: linear-gradient(145deg, #ffffff0c, #ffffff03);
-        transition:
-          transform 0.3s,
-          border-color 0.3s;
-      }
-
-      .detail:hover {
-        transform: translateY(-3px);
-        border-color: var(--gold);
-      }
-
-      .detail.address {
-        grid-column: 1 / -1;
-      }
-
-      .detail .label {
-        color: var(--gold);
-        font:
-          11px Arial,
-          sans-serif;
-        letter-spacing: 2px;
-        text-transform: uppercase;
-      }
-
-      .detail .value {
-        color: #fff4df;
-        font-size: 19px;
-        margin-top: 9px;
-        line-height: 1.5;
-        overflow-wrap: anywhere;
-      }
-
-      /* Countdown */
-
-      .countdown {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 10px;
-        margin: 22px auto;
-      }
-
-      .unit {
-        width: 76px;
-        padding: 13px 5px;
-        border: 1px solid #dfbd79a0;
-        border-radius: 12px;
-        background: #ffffff0b;
-      }
-
-      .unit strong {
-        display: block;
-        color: var(--light-gold);
-        font-size: 29px;
-        font-weight: 500;
-        font-variant-numeric: tabular-nums;
-      }
-
-      .unit span {
-        font:
-          10px Arial,
-          sans-serif;
-        letter-spacing: 1px;
-        color: #e7d3ae;
-      }
-
-      /* Buttons */
-
-      .actions {
-        display: flex;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 12px;
-        margin: 25px 0 12px;
-      }
-
-      .btn {
-        min-height: 46px;
-        padding: 12px 20px;
-        display: inline-flex;
-        align-items: center;
-        justify-content: center;
-        gap: 8px;
-        text-decoration: none;
-        border: 1px solid var(--gold);
-        border-radius: 50px;
-        background: linear-gradient(135deg, #f6e2ae, #c99d51);
-        color: #35101b;
-        font:
-          600 14px Arial,
-          sans-serif;
-        cursor: pointer;
-        transition:
-          transform 0.25s,
-          box-shadow 0.25s;
-      }
-
-      .btn:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 7px 20px #0005;
-      }
-
-      .btn.secondary {
-        background: transparent;
-        color: var(--light-gold);
-      }
-
-      .footer {
-        margin-top: 25px;
-        color: #e9d3ad;
-        font-size: 17px;
-        line-height: 1.6;
-      }
-
-      /* Music control */
-
-      .music-btn {
-        position: fixed;
-        bottom: 20px;
-        right: 18px;
-        z-index: 4;
-        padding: 12px 17px;
-        box-shadow: 0 5px 22px #0008;
-        background: #4b1020;
-        color: var(--light-gold);
-      }
-
-      .music-btn.playing {
-        background: linear-gradient(135deg, #f6e2ae, #c99d51);
-        color: #35101b;
-      }
-
-      .music-note {
-        display: inline-block;
-        font-size: 18px;
-      }
-
-      .music-btn.playing .music-note {
-        animation: musicPulse 1s infinite alternate;
-      }
-
-      @keyframes musicPulse {
-        to {
-          transform: scale(1.25);
-        }
-      }
-
-      /* Intro screen */
-
+      /* ─────────────────────────────────────────────
+         DOOR INTRO SCREEN
+      ───────────────────────────────────────────── */
       #introScreen {
         position: fixed;
         inset: 0;
-        z-index: 10;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        padding: 22px;
-        background: radial-gradient(circle at center, #783044, #210710 85%);
-        transition:
-          opacity 1s ease,
-          visibility 1s ease;
+        z-index: 20;
+        display: grid;
+        place-items: center;
+        padding: clamp(10px, 3vw, 20px);
+        background:
+          radial-gradient(ellipse at 50% 20%, #f5f2e8 0%, #ebe6d4 55%, #d8d3c0 100%);
+        transition: opacity 0.9s ease, visibility 0.9s ease;
+        overflow-y: auto;
+        overscroll-behavior: contain;
       }
 
       #introScreen.hide {
@@ -408,2216 +148,1249 @@
         pointer-events: none;
       }
 
-      .envelope {
+      /* Scene wrapper */
+      .door-scene {
         position: relative;
-        width: min(100%, 420px);
-        padding: 40px 24px;
+        width: min(100%, 500px);
+        height: min(92dvh, 820px);
+        min-height: 540px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* Arch frame */
+      .door-arch {
+        position: absolute;
+        top: 4%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 82%;
+        height: 76%;
+        border: 12px solid #fffef8;
+        border-bottom: none;
+        border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+        background: linear-gradient(180deg, #dce8d4 0%, #eaf0e4 100%);
+        box-shadow:
+          0 0 0 2px #c8c4b2,
+          0 16px 48px rgba(40, 60, 35, 0.18),
+          inset 0 0 40px rgba(60, 100, 60, 0.08);
+      }
+
+      .door-frame {
+        position: absolute;
+        inset: 8px 8px 0;
+        border-radius: 50% 50% 0 0 / 25% 25% 0 0;
+        overflow: hidden;
+        background: #d4e0cc;
+        box-shadow: inset 0 0 30px rgba(30, 60, 30, 0.12);
+      }
+
+      /* Door leaves */
+      .door-pair {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        perspective: 1800px;
+      }
+
+      .door-leaf {
+        position: relative;
+        flex: 0 0 50%;
+        height: 100%;
+        background:
+          linear-gradient(
+            to bottom,
+            #6a9068 0%,
+            #5c8260 30%,
+            #4e7252 60%,
+            #3e5e43 100%
+          );
+        border: 1.5px solid #3e5e43;
+        box-shadow:
+          inset 0 0 0 5px rgba(220, 238, 212, 0.2),
+          inset 0 0 30px rgba(20, 50, 25, 0.2);
+        transform-style: preserve-3d;
+        transition: transform 1.8s cubic-bezier(0.18, 0.78, 0.14, 1.0);
+      }
+
+      .door-left  { transform-origin: left center;  border-right: 1px solid #345438; }
+      .door-right { transform-origin: right center; border-left:  1px solid #345438; }
+
+      .door-pair.open .door-left  { transform: rotateY(-112deg); }
+      .door-pair.open .door-right { transform: rotateY(112deg); }
+
+      /* Door panel insets */
+      .door-inset {
+        position: absolute;
+        left: 12%;
+        width: 76%;
+        border: 2.5px solid rgba(55, 90, 55, 0.9);
+        box-shadow:
+          inset 0 0 0 3px rgba(210, 235, 200, 0.18),
+          0 0 0 1px rgba(220, 240, 215, 0.2);
+        background: rgba(80, 115, 80, 0.15);
+      }
+
+      .inset-top    { top: 15%;    height: 44%; border-radius: 44% 44% 6px 6px / 16% 16% 6px 6px; }
+      .inset-bottom { bottom: 6%;  height: 28%; border-radius: 6px; }
+
+      /* Floral carvings on door */
+      .door-inset.inset-top::before {
+        content: "✿";
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 22px;
+        color: rgba(220, 240, 210, 0.45);
+        pointer-events: none;
+      }
+
+      .door-ring {
+        position: absolute;
+        top: 32%;
+        width: 24px; height: 24px;
+        border: 2.5px solid #d9c47e;
+        border-radius: 50%;
+        box-shadow: 0 1px 5px rgba(0,0,0,0.3), inset 0 0 0 2px rgba(255,242,180,0.4);
+      }
+
+      .door-pull {
+        position: absolute;
+        top: 52%;
+        width: 7px; height: 58px;
+        border-radius: 8px;
+        border: 1.5px solid #c8b46a;
+        background: linear-gradient(90deg, #8c6a2a, #f0d890, #9a7832);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.35);
+      }
+
+      .door-left  .door-ring { right: 10%; }
+      .door-left  .door-pull { right: 6%; }
+      .door-right .door-ring { left: 10%; }
+      .door-right .door-pull { left: 6%; }
+
+      /* Columns */
+      .door-column {
+        position: absolute;
+        z-index: 3;
+        bottom: -1px;
+        width: 7.5%;
+        height: 68%;
+        background: linear-gradient(90deg, #ccc8ba, #fdfaf2 36%, #e8e3d6 80%, #c5c1b2);
+        box-shadow: 2px 0 12px rgba(40, 55, 32, 0.12);
+      }
+
+      .column-left  { left: -6%; }
+      .column-right { right: -6%; }
+
+      /* Garlands */
+      .garland {
+        position: absolute;
+        z-index: 5;
+        pointer-events: none;
+        line-height: 1.6;
+      }
+
+      .garland-top {
+        top: -2%;
+        left: 10%;
+        width: 80%;
         text-align: center;
-        border: 1px solid var(--gold);
-        border-radius: 22px;
-        background: linear-gradient(145deg, #65182d, #380c1a);
-        box-shadow:
-          0 25px 80px #0009,
-          0 0 30px #dfbd7920;
-        animation: envelopeAppear 1.2s ease both;
+        font-size: clamp(16px, 3.8vw, 26px);
+        letter-spacing: 4px;
+        color: #e4d8ea;
+        text-shadow: 0 1px 4px #fff, 0 0 12px rgba(255,255,255,0.9);
       }
 
-      @keyframes envelopeAppear {
-        from {
-          opacity: 0;
-          transform: translateY(25px) scale(0.94);
-        }
-        to {
-          opacity: 1;
-          transform: translateY(0) scale(1);
-        }
-      }
-
-      .seal {
-        width: 85px;
-        height: 85px;
-        display: grid;
-        place-items: center;
-        margin: 22px auto;
-        border: 1px solid var(--gold);
-        border-radius: 50%;
-        color: var(--light-gold);
-        background: #79223a;
-        font-family: "Noto Serif Devanagari", serif;
-        font-size: 39px;
-        box-shadow: 0 0 25px #dfbd7930;
-      }
-
-      .envelope h2 {
-        font-family: "Noto Serif Devanagari", serif;
-        font-size: 26px;
-        margin: 15px 0;
-      }
-
-      .envelope p {
-        font-size: 17px;
-      }
-
-      .open-btn {
-        margin: 18px auto 8px;
-        padding: 15px 27px;
+      .garland-left, .garland-right {
+        top: 18%;
+        writing-mode: vertical-rl;
         font-size: 15px;
-        box-shadow: 0 5px 25px #dfbd7930;
+        letter-spacing: 3px;
+        color: #d8c8de;
+        text-shadow: 0 1px 3px #fff, 0 0 10px rgba(255,255,255,0.95);
       }
 
-      .small {
-        font:
-          12px Arial,
-          sans-serif;
-        color: #e5cfa9;
-      }
+      .garland-left  { left: 1%; }
+      .garland-right { right: 1%; text-orientation: mixed; }
 
-      /* Accessible focus styles for interactive controls */
-      .music-btn:focus-visible,
-      .btn:focus-visible {
-        outline: 2px solid var(--light-gold);
-        outline-offset: 4px;
-      }
-
-      /* Responsive */
-
-      @media (max-width: 480px) {
-        .page {
-          width: calc(100% - 18px);
-          margin: 12px auto 30px;
-        }
-
-        .frame {
-          padding: 8px;
-          border-radius: 18px;
-        }
-        .inner {
-          padding: 29px 13px;
-        }
-        .details {
-          gap: 8px;
-        }
-        .detail {
-          padding: 13px 6px;
-        }
-        .detail .value {
-          font-size: 16px;
-        }
-        .unit {
-          width: 65px;
-        }
-        .unit strong {
-          font-size: 24px;
-        }
-        .btn {
-          padding: 12px 15px;
-        }
-        .music-btn {
-          bottom: 14px;
-          right: 12px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        *,
-        *::before,
-        *::after {
-          scroll-behavior: auto !important;
-          animation-duration: 0.01ms !important;
-          animation-iteration-count: 1 !important;
-          transition-duration: 0.01ms !important;
-        }
-      }
-    
-
-      /* ==========================================
-         ROYAL GLOW ENHANCEMENTS
-         Added visual polish; existing content and JS remain unchanged.
-      ========================================== */
-
-      :root {
-        --gold-glow: rgba(248, 213, 143, 0.42);
-        --rose-glow: rgba(190, 69, 100, 0.22);
-      }
-
-      body {
-        background:
-          radial-gradient(ellipse at 12% 12%, rgba(190, 79, 104, 0.25), transparent 34%),
-          radial-gradient(ellipse at 88% 38%, rgba(219, 173, 99, 0.10), transparent 30%),
-          radial-gradient(ellipse at 50% 100%, rgba(105, 24, 49, 0.45), transparent 42%),
-          linear-gradient(145deg, #17050c 0%, #4b1020 48%, #210710 100%);
-        background-attachment: fixed;
-      }
-
-      body::before,
-      body::after {
-        content: "";
-        position: fixed;
-        width: 320px;
-        height: 320px;
-        border-radius: 50%;
-        pointer-events: none;
-        filter: blur(75px);
-        opacity: 0.22;
-        z-index: 0;
-        animation: ambientGlow 12s ease-in-out infinite alternate;
-      }
-
-      body::before {
-        top: 8%;
-        left: -180px;
-        background: #d65d79;
-      }
-
-      body::after {
-        right: -190px;
-        bottom: 5%;
-        background: #d9ad63;
-        animation-delay: -5s;
-      }
-
-      @keyframes ambientGlow {
-        from { transform: translate3d(0, 0, 0) scale(.85); opacity: .14; }
-        to { transform: translate3d(35px, -25px, 0) scale(1.12); opacity: .28; }
-      }
-
-      .particles {
-        z-index: 1;
-      }
-
-      .particle {
-        width: 3px;
-        height: 3px;
-        box-shadow:
-          0 0 7px #ffe6a8,
-          0 0 16px rgba(223, 189, 121, .9),
-          0 0 28px rgba(223, 189, 121, .35);
-      }
-
-      .page {
-        position: relative;
-        z-index: 1;
-      }
-
-      .frame {
-        padding: 13px;
-        border: 1px solid rgba(248, 220, 160, .88);
-        background:
-          linear-gradient(145deg, rgba(111, 29, 53, .97), rgba(35, 7, 17, .98));
-        box-shadow:
-          0 28px 90px rgba(0, 0, 0, .58),
-          0 0 18px rgba(223, 189, 121, .18),
-          0 0 55px rgba(223, 189, 121, .13),
-          inset 0 0 35px rgba(255, 225, 169, .035);
-        isolation: isolate;
-      }
-
-      .frame::before {
-        content: "";
+      /* Cascading flowers on sides */
+      .door-scene::before, .door-scene::after {
+        content: "✿\A❀\A✽\A❀\A✿";
         position: absolute;
-        inset: -2px;
-        border-radius: inherit;
-        padding: 1px;
-        background: linear-gradient(
-          135deg,
-          #fff0c4,
-          #a9773e 22%,
-          transparent 42%,
-          #f4d99e 68%,
-          #8d5a32
-        );
-        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-        -webkit-mask-composite: xor;
-        mask-composite: exclude;
+        z-index: 6;
+        top: 9%;
+        white-space: pre;
+        font-size: clamp(16px, 3.5vw, 22px);
+        line-height: 1.9;
+        letter-spacing: 2px;
         pointer-events: none;
-        opacity: .75;
+        opacity: 0.9;
+        color: #e0d0e6;
+        text-shadow: 0 1px 3px #fff, 0 0 14px rgba(255,255,255,0.85);
       }
 
-      .inner {
-        border-color: rgba(245, 215, 155, .62);
-        background:
-          radial-gradient(ellipse at 50% 0%, rgba(255, 222, 163, .055), transparent 48%),
-          linear-gradient(180deg, rgba(255,255,255,.018), transparent 35%);
-        box-shadow: inset 0 0 35px rgba(224, 183, 111, .045);
-      }
+      .door-scene::before { left:  0%;  transform: rotate(-6deg); }
+      .door-scene::after  { right: 0%;  transform: rotate(6deg); content: "❀\A✿\A❀\A✽\A❀"; }
 
-      .corner {
-        color: #ffe5a8;
-        text-shadow: 0 0 8px rgba(255, 222, 155, .8), 0 0 18px rgba(223, 189, 121, .55);
-        animation: cornerTwinkle 3.5s ease-in-out infinite alternate;
-      }
-
-      .top-right { animation-delay: .8s; }
-      .bottom-left { animation-delay: 1.5s; }
-      .bottom-right { animation-delay: 2.2s; }
-
-      @keyframes cornerTwinkle {
-        from { opacity: .62; text-shadow: 0 0 5px rgba(255, 222, 155, .4); }
-        to { opacity: 1; text-shadow: 0 0 12px #ffe6ad, 0 0 25px rgba(223, 189, 121, .8); }
-      }
-
-      .motif,
-      .lotus {
-        color: #f5d99d;
-        text-shadow: 0 0 9px rgba(223, 189, 121, .45), 0 0 22px rgba(223, 189, 121, .2);
-      }
-
-      .om {
-        text-shadow:
-          0 0 8px rgba(255, 226, 168, .65),
-          0 0 22px rgba(223, 189, 121, .42),
-          0 0 42px rgba(223, 189, 121, .18);
-      }
-
-      h1 {
-        background: linear-gradient(180deg, #fff2c9 8%, #f3d28c 55%, #c8954d 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        filter: drop-shadow(0 3px 10px rgba(236, 190, 112, .22));
-      }
-
-      h2,
-      .name {
-        text-shadow: 0 0 14px rgba(223, 189, 121, .16);
-      }
-
-      .rule {
-        height: 1px;
-        box-shadow: 0 0 9px rgba(223, 189, 121, .45);
-      }
-
-      .detail {
-        position: relative;
-        overflow: hidden;
-        border-color: rgba(223, 189, 121, .48);
-        background:
-          linear-gradient(145deg, rgba(255, 236, 195, .085), rgba(255,255,255,.018));
-        box-shadow:
-          0 8px 24px rgba(0,0,0,.12),
-          inset 0 1px rgba(255,255,255,.045);
-      }
-
-      .detail::before {
-        content: "";
+      /* Planters */
+      .door-planter {
         position: absolute;
-        top: -70%;
-        left: -55%;
-        width: 45%;
-        height: 240%;
-        transform: rotate(25deg);
-        background: linear-gradient(90deg, transparent, rgba(255, 238, 195, .11), transparent);
-        transition: left .7s ease;
-        pointer-events: none;
+        z-index: 5;
+        bottom: 6%;
+        font-size: clamp(32px, 7vw, 52px);
+        filter: drop-shadow(0 6px 8px rgba(30, 50, 25, 0.3));
       }
 
-      .detail:hover {
-        transform: translateY(-4px);
-        border-color: rgba(255, 224, 163, .9);
-        box-shadow:
-          0 10px 28px rgba(0,0,0,.22),
-          0 0 18px rgba(223, 189, 121, .15);
-      }
+      .planter-left  { left: 1%; }
+      .planter-right { right: 1%; }
 
-      .detail:hover::before {
-        left: 125%;
-      }
-
-      .unit {
-        border-color: rgba(244, 211, 145, .72);
-        background: linear-gradient(145deg, rgba(255, 231, 183, .10), rgba(255,255,255,.025));
-        box-shadow:
-          inset 0 1px rgba(255,255,255,.06),
-          0 5px 18px rgba(0,0,0,.12),
-          0 0 14px rgba(223, 189, 121, .07);
-      }
-
-      .unit strong {
-        text-shadow: 0 0 12px rgba(248, 220, 160, .35);
-      }
-
-      .btn {
-        box-shadow:
-          0 5px 16px rgba(0,0,0,.18),
-          0 0 13px rgba(223, 189, 121, .12),
-          inset 0 1px rgba(255,255,255,.55);
-      }
-
-      .btn:hover {
-        box-shadow:
-          0 9px 25px rgba(0,0,0,.28),
-          0 0 22px rgba(244, 211, 145, .28),
-          inset 0 1px rgba(255,255,255,.65);
-      }
-
-      .btn.secondary {
-        box-shadow: inset 0 0 14px rgba(223, 189, 121, .035);
-      }
-
-      .btn.secondary:hover {
-        background: rgba(223, 189, 121, .12);
-        box-shadow: 0 0 22px rgba(223, 189, 121, .2);
-      }
-
-      .music-btn {
-        border-color: rgba(255, 231, 183, .9);
-        box-shadow:
-          0 7px 25px rgba(0,0,0,.35),
-          0 0 18px rgba(223, 189, 121, .25);
-      }
-
-      .music-btn.playing {
-        box-shadow:
-          0 7px 25px rgba(0,0,0,.32),
-          0 0 12px rgba(255, 229, 170, .65),
-          0 0 30px rgba(223, 189, 121, .35);
-      }
-
-      .envelope {
-        border-color: #f2d69a;
-        background:
-          radial-gradient(ellipse at 50% 0%, rgba(255, 226, 169, .12), transparent 55%),
-          linear-gradient(145deg, #701e36, #350a19 82%);
-        box-shadow:
-          0 28px 90px rgba(0,0,0,.62),
-          0 0 22px rgba(223, 189, 121, .24),
-          0 0 65px rgba(223, 189, 121, .12),
-          inset 0 1px rgba(255,255,255,.08);
-      }
-
-      .seal {
-        position: relative;
-        box-shadow:
-          0 0 0 7px rgba(223, 189, 121, .055),
-          0 0 0 14px rgba(223, 189, 121, .025),
-          0 0 25px rgba(223, 189, 121, .35),
-          inset 0 0 18px rgba(255, 226, 169, .12);
-        animation: sealGlow 3s ease-in-out infinite alternate;
-      }
-
-      .seal::after {
-        content: "";
+      /* Welcome card on door */
+      .door-welcome {
         position: absolute;
-        inset: -9px;
-        border: 1px solid rgba(223, 189, 121, .32);
-        border-radius: 50%;
-        animation: sealRing 5s linear infinite;
+        z-index: 7;
+        bottom: 8%;
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(84%, 360px);
+        padding: 18px 20px 15px;
+        text-align: center;
+        border-radius: 20px;
+        border: 1px solid rgba(255,255,255,0.9);
+        background: rgba(255, 254, 246, 0.95);
+        box-shadow:
+          0 14px 40px rgba(40, 65, 35, 0.22),
+          0 0 28px rgba(255,255,255,0.7);
+        backdrop-filter: blur(10px);
       }
 
-      @keyframes sealGlow {
-        from { box-shadow: 0 0 0 7px rgba(223,189,121,.04), 0 0 18px rgba(223,189,121,.22); }
-        to { box-shadow: 0 0 0 9px rgba(223,189,121,.08), 0 0 35px rgba(223,189,121,.5); }
+      .door-om {
+        font-family: "Noto Serif Devanagari", serif;
+        font-size: 30px;
+        color: #5a7e53;
+        line-height: 1;
       }
 
-      @keyframes sealRing {
-        from { transform: rotate(0deg) scale(.98); opacity: .55; }
-        to { transform: rotate(360deg) scale(1.04); opacity: .9; }
+      .door-kicker {
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: #7a9470;
+        margin-top: 4px;
+      }
+
+      .door-welcome h2 {
+        font-family: "Noto Serif Devanagari", serif;
+        font-size: clamp(18px, 5vw, 22px);
+        color: #344f30;
+        margin: 9px 0 4px;
+        font-weight: 600;
+      }
+
+      .door-welcome p {
+        font-size: 13.5px;
+        line-height: 1.5;
+        color: #556050;
+        margin: 5px 0 10px;
       }
 
       .open-btn {
         position: relative;
         overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 48px;
+        width: 100%;
+        padding: 12px 20px;
+        border-radius: 13px;
+        border: 1.5px solid #c0a860;
+        color: #fefdf4;
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.3px;
+        background: linear-gradient(135deg, #6a9468 0%, #4a7050 55%, #3a5c3e 100%);
         box-shadow:
-          0 7px 22px rgba(0,0,0,.25),
-          0 0 18px rgba(223,189,121,.28);
+          0 6px 20px rgba(50, 85, 48, 0.35),
+          0 0 18px rgba(255,255,255,0.3);
+        transition: transform var(--transition), box-shadow var(--transition);
       }
 
       .open-btn::after {
         content: "";
         position: absolute;
-        top: -50%;
-        left: -75%;
-        width: 45%;
-        height: 200%;
-        transform: rotate(25deg);
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,.48), transparent);
-        animation: buttonShine 3.8s ease-in-out infinite;
+        top: -60%; left: -80%;
+        width: 50%; height: 220%;
+        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+        transform: rotate(22deg);
+        animation: btnShine 3.5s ease-in-out 1.5s infinite;
       }
 
-      @keyframes buttonShine {
-        0%, 55% { left: -75%; }
-        100% { left: 140%; }
+      @keyframes btnShine {
+        0%, 50% { left: -80%; }
+        100%     { left: 140%; }
       }
 
-      .footer strong {
-        color: #ffe4ad;
-        text-shadow: 0 0 13px rgba(223, 189, 121, .24);
-      }
-
-      @media (max-width: 480px) {
-        .frame {
-          box-shadow:
-            0 18px 55px rgba(0,0,0,.55),
-            0 0 24px rgba(223,189,121,.12);
-        }
-
-        .envelope {
-          padding: 34px 20px;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        body::before,
-        body::after,
-        .corner,
-        .seal,
-        .seal::after,
-        .open-btn::after {
-          animation: none !important;
-        }
-      }
-
-
-
-      /* ==========================================
-         MOBILE-FIRST POLISH
-         Keeps the royal look while improving small screens.
-      ========================================== */
-
-      html {
-        -webkit-text-size-adjust: 100%;
-        text-size-adjust: 100%;
-      }
-
-      body {
-        min-width: 320px;
-        -webkit-font-smoothing: antialiased;
-        text-rendering: optimizeLegibility;
-      }
-
-      img, iframe, video {
-        max-width: 100%;
-      }
-
-      button, a {
-        touch-action: manipulation;
-      }
-
-      @media (max-width: 600px) {
-        body {
-          background-attachment: scroll;
-        }
-
-        .page {
-          width: calc(100% - 20px);
-          margin: 10px auto calc(82px + env(safe-area-inset-bottom));
-        }
-
-        .frame {
-          padding: 7px;
-          border-radius: 19px;
-        }
-
-        .inner {
-          padding: 25px 13px 27px;
-          border-radius: 14px;
-        }
-
-        .motif {
-          font-size: 20px;
-          letter-spacing: 5px;
-          margin: 7px 0;
-        }
-
-        .om {
-          font-size: clamp(25px, 7vw, 32px);
-          line-height: 1.55;
-          margin: 10px 0 4px;
-        }
-
-        .eyebrow {
-          font-size: 10px;
-          letter-spacing: 1.8px;
-          line-height: 1.6;
-        }
-
-        h1 {
-          font-size: clamp(39px, 12vw, 54px);
-          line-height: 1.25;
-          margin: 12px 0 2px;
-        }
-
-        h2 {
-          font-size: clamp(21px, 6vw, 27px);
-          line-height: 1.4;
-        }
-
-        p {
-          font-size: 16px;
-          line-height: 1.75;
-        }
-
-        .intro {
-          max-width: 36ch;
-          margin: 14px auto;
-        }
-
-        .name {
-          font-size: clamp(23px, 7vw, 29px);
-          line-height: 1.35;
-          margin: 16px 0 7px;
-        }
-
-        .rule {
-          width: 88%;
-          margin: 19px auto;
-        }
-
-        .lotus {
-          margin: 14px 0;
-        }
-
-        /* Event cards: balanced two-column layout */
-        .details {
-          grid-template-columns: repeat(2, minmax(0, 1fr));
-          gap: 9px;
-          width: 100%;
-          margin: 19px auto;
-        }
-
-        .detail {
-          min-width: 0;
-          padding: 13px 8px;
-          border-radius: 12px;
-        }
-
-        .detail .label {
-          font-size: 9px;
-          letter-spacing: 1.25px;
-          line-height: 1.5;
-        }
-
-        .detail .value {
-          font-size: 15px;
-          line-height: 1.5;
-          margin-top: 6px;
-          overflow-wrap: anywhere;
-        }
-
-        .detail.address {
-          grid-column: 1 / -1;
-          padding: 14px 10px;
-        }
-
-        .detail.address .value {
-          font-size: 16px;
-        }
-
-        /* Keep all four countdown units on one line */
-        .countdown {
-          display: grid;
-          grid-template-columns: repeat(4, minmax(0, 1fr));
-          gap: 7px;
-          width: 100%;
-          margin: 17px auto 20px;
-        }
-
-        .unit {
-          width: auto;
-          min-width: 0;
-          padding: 11px 3px 10px;
-          border-radius: 10px;
-        }
-
-        .unit strong {
-          font-size: clamp(19px, 6vw, 25px);
-          line-height: 1.2;
-        }
-
-        .unit span {
-          display: block;
-          font-size: 8px;
-          letter-spacing: .7px;
-          margin-top: 4px;
-        }
-
-        /* Full-width, easy-to-tap action buttons */
-        .actions {
-          display: grid;
-          grid-template-columns: 1fr;
-          gap: 10px;
-          width: 100%;
-          margin: 20px auto 10px;
-        }
-
-        .actions .btn {
-          width: 100%;
-          min-height: 50px;
-          padding: 13px 16px;
-          border-radius: 13px;
-          font-size: 14px;
-        }
-
-        .footer {
-          font-size: 16px;
-          margin-top: 20px;
-        }
-
-        /* Music control respects iPhone/Android safe areas */
-        .music-btn {
-          position: fixed;
-          right: 14px;
-          bottom: calc(14px + env(safe-area-inset-bottom));
-          z-index: 8;
-          min-height: 48px;
-          padding: 12px 17px;
-          border-radius: 999px;
-          font-size: 13px;
-          box-shadow:
-            0 7px 24px rgba(0,0,0,.4),
-            0 0 18px rgba(223,189,121,.3);
-        }
-
-        /* Intro fits small phones and landscape screens */
-        #introScreen {
-          min-height: 100vh;
-          min-height: 100dvh;
-          padding:
-            max(16px, env(safe-area-inset-top))
-            16px
-            max(16px, env(safe-area-inset-bottom));
-          overflow-y: auto;
-          overscroll-behavior: contain;
-        }
-
-        .envelope {
-          width: min(100%, 390px);
-          padding: clamp(23px, 7vw, 34px) 19px;
-          border-radius: 19px;
-          margin: auto;
-        }
-
-        .seal {
-          width: 72px;
-          height: 72px;
-          font-size: 33px;
-          margin: 17px auto;
-        }
-
-        .envelope h2 {
-          font-size: clamp(21px, 6vw, 25px);
-          line-height: 1.5;
-        }
-
-        .envelope p {
-          font-size: 15px;
-          line-height: 1.7;
-        }
-
-        .open-btn {
-          width: 100%;
-          min-height: 52px;
-          margin: 15px auto 7px;
-          border-radius: 14px;
-          font-size: 15px;
-        }
-
-        .corner {
-          font-size: 19px;
-        }
-
-        .top-left { top: 7px; left: 8px; }
-        .top-right { top: 7px; right: 8px; }
-        .bottom-left { bottom: 7px; left: 8px; }
-        .bottom-right { bottom: 7px; right: 8px; }
-
-        /* Fewer expensive visual effects on phones */
-        body::before,
-        body::after {
-          width: 210px;
-          height: 210px;
-          filter: blur(55px);
-          opacity: .16;
-        }
-
-        .particle {
-          box-shadow: 0 0 7px #ffe6a8, 0 0 13px rgba(223,189,121,.65);
-        }
-      }
-
-      @media (max-width: 360px) {
-        .page {
-          width: calc(100% - 14px);
-        }
-
-        .inner {
-          padding-left: 10px;
-          padding-right: 10px;
-        }
-
-        .details {
-          gap: 7px;
-        }
-
-        .detail .value {
-          font-size: 14px;
-        }
-
-        .unit {
-          padding-left: 2px;
-          padding-right: 2px;
-        }
-
-        .unit strong {
-          font-size: 19px;
-        }
-
-        .unit span {
-          font-size: 7px;
-          letter-spacing: .45px;
-        }
-      }
-
-      @media (max-height: 650px) and (max-width: 600px) {
-        #introScreen {
-          align-items: flex-start;
-        }
-
-        .envelope {
-          margin: 10px auto;
-        }
-
-        .seal {
-          width: 62px;
-          height: 62px;
-          margin: 12px auto;
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .particle {
-          display: none;
-        }
-
-        body::before,
-        body::after {
-          animation: none !important;
-        }
-      }
-
-
-      /* Sage-green double door entrance inspired by the supplied photo */
-      .door-intro {
-        position: fixed; inset: 0; z-index: 10; display: grid; place-items: center;
-        overflow: hidden; padding: 12px;
-        background: radial-gradient(ellipse at 50% 28%, #fffef8 0%, #f4f1e6 58%, #dcd9ca 100%);
-        transition: opacity .8s ease, visibility .8s ease;
-      }
-      .door-intro.hide { opacity: 0; visibility: hidden; pointer-events: none; }
-      .door-scene {
-        position: relative; width: min(100%, 520px); height: min(94dvh, 850px);
-        min-height: 570px; display: flex; align-items: center; justify-content: center;
-      }
-      .door-arch {
-        position: absolute; top: 5%; width: 86%; height: 78%;
-        border: 14px solid #fffdf5; border-bottom: 0;
-        border-radius: 49% 49% 0 0 / 27% 27% 0 0;
-        background: linear-gradient(#dce5d4, #f4f1e6);
-        box-shadow: 0 0 0 2px #d5d0c0, 0 12px 34px #47553a26;
-      }
-      .door-frame {
-        position: absolute; inset: 8px 8px 0; overflow: hidden;
-        border-radius: 49% 49% 0 0 / 27% 27% 0 0;
-        background: #dce5d4; box-shadow: inset 0 0 25px #314d3026;
-      }
-      .door-pair { position: absolute; inset: 0; display: flex; perspective: 1500px; }
-      .door-leaf {
-        position: relative; flex: 0 0 50%; width: 50%; height: 100%;
-        background: linear-gradient(90deg, #587b54, #83a17a 48%, #6d9066);
-        border: 2px solid #4c7049; box-shadow: inset 0 0 0 5px #dce9d033, inset 0 0 25px #203f252c;
-        transform-style: preserve-3d; transition: transform 1.7s cubic-bezier(.2,.75,.15,1);
-      }
-      .door-left { transform-origin: left center; border-right: 1px solid #3f623e; }
-      .door-right { transform-origin: right center; border-left: 1px solid #3f623e; }
-      .door-pair.open .door-left { transform: rotateY(-108deg); }
-      .door-pair.open .door-right { transform: rotateY(108deg); }
-      .door-inset {
-        position: absolute; left: 11%; width: 78%;
-        border: 3px solid #456c45; box-shadow: inset 0 0 0 4px #d9e6ce35, 0 0 0 1px #e5edda33;
-      }
-      .inset-top { top: 18%; height: 43%; border-radius: 46% 46% 8px 8px / 18% 18% 8px 8px; }
-      .inset-bottom { bottom: 7%; height: 27%; border-radius: 7px; }
-      .door-ring {
-        position: absolute; top: 34%; width: 27px; height: 27px; border: 3px solid #e3cd8b;
-        border-radius: 50%; box-shadow: 0 1px 4px #0005, inset 0 0 0 2px #fff2b555;
-      }
-      .door-left .door-ring { right: 11%; } .door-right .door-ring { left: 11%; }
-      .door-pull {
-        position: absolute; top: 55%; width: 7px; height: 62px; border-radius: 8px;
-        border: 2px solid #d6bd7b; background: linear-gradient(90deg,#98763b,#f5dfa0,#9a783e);
-        box-shadow: 0 2px 5px #0004;
-      }
-      .door-left .door-pull { right: 7%; } .door-right .door-pull { left: 7%; }
-      .door-column {
-        position: absolute; z-index: 3; bottom: -1px; width: 8%; height: 72%;
-        background: linear-gradient(90deg,#d8d3c5,#fffdf5 35%,#e8e3d7 80%,#c9c4b6);
-        box-shadow: 0 4px 15px #35402a22;
-      }
-      .column-left { left: -7%; } .column-right { right: -7%; }
-      .garland {
-        position: absolute; z-index: 5; color: #f3e6f1; pointer-events: none;
-        text-shadow: 0 1px 3px #fff, 0 0 9px #fff; letter-spacing: 3px;
-      }
-      .garland-top { top: -2%; left: 12%; width: 76%; text-align: center; font-size: clamp(18px,4vw,27px); }
-      .garland-left,.garland-right { top: 20%; writing-mode: vertical-rl; font-size: 17px; line-height: 1.7; }
-      .garland-left { left: 1%; } .garland-right { right: 1%; }
-      .door-planter {
-        position: absolute; z-index: 5; bottom: 7%; font-size: clamp(35px,8vw,58px);
-        filter: drop-shadow(0 7px 6px #27351e44);
-      }
-      .planter-left { left: 0; } .planter-right { right: 0; }
-      .door-welcome {
-        position: absolute; z-index: 6; left: 50%; bottom: 9%; width: min(86%,390px);
-        padding: 16px 18px 14px; text-align: center; transform: translateX(-50%);
-        color: #344b32; border: 1px solid #fff; border-radius: 18px;
-        background: #fffdf0ed; box-shadow: 0 12px 36px #35442d30, 0 0 20px #fff9;
-        backdrop-filter: blur(9px);
-      }
-      .door-om { color: #6e8b63; font: 29px "Noto Serif Devanagari",serif; }
-      .door-kicker { color: #7b8d6f; font: 10px Arial,sans-serif; letter-spacing: 2px; margin-top: 4px; }
-      .door-welcome h2 { color: #405c3b; font: 22px "Noto Serif Devanagari",serif; margin: 8px 0 3px; }
-      .door-welcome p { color: #5c6854; font-size: 14px; line-height: 1.45; margin: 5px 0 8px; }
-      .door-welcome .open-btn {
-        min-height: 48px; margin: 8px auto 5px; padding: 12px 22px;
-        color: #fffdf2; background: linear-gradient(135deg,#8da982,#58794f);
-        border-color: #d9c58a; box-shadow: 0 5px 18px #46663d47, 0 0 15px #fff7;
-      }
-      .door-hint { display: block; color: #7b806e; font: 10px Arial,sans-serif; letter-spacing: 1px; }
-      @media(max-width:600px) {
-        .door-intro { padding: 7px; }
-        .door-scene { width: 100%; height: min(95dvh,800px); min-height: 550px; }
-        .door-arch { width: 86%; height: 77%; top: 5%; border-width: 10px; }
-        .garland-top { font-size: 18px; letter-spacing: 1px; }
-        .garland-left,.garland-right { font-size: 13px; letter-spacing: 1px; }
-        .door-ring { width: 22px; height: 22px; }
-        .door-pull { height: 52px; }
-        .door-welcome { bottom: 8%; width: 89%; padding: 13px 12px 11px; }
-        .door-welcome h2 { font-size: 20px; }
-        .door-welcome p { font-size: 13px; }
-      }
-      @media(max-height:650px) {
-        .door-scene { min-height: 510px; height: 97dvh; }
-        .door-welcome { bottom: 4%; padding: 9px 12px; }
-        .door-om { font-size: 22px; }
-        .door-welcome h2 { margin: 3px 0; }
-        .door-welcome p { margin: 3px 0 5px; }
-        .door-welcome .open-btn { min-height: 40px; margin: 3px auto; }
-      }
-      @media(prefers-reduced-motion:reduce) {
-        .door-leaf,.door-intro { transition-duration: .01ms !important; }
-      }
-
-
-      /* ==========================================
-         COMPLETE SAGE GREEN + IVORY FLORAL THEME
-         Palette inspired by the user's entrance-door reference.
-      ========================================== */
-      :root {
-        --maroon: #526f4d;
-        --deep: #263d2a;
-        --gold: #c6ad72;
-        --light-gold: #f8f1dc;
-        --cream: #fffdf4;
-        --sage: #78936e;
-        --sage-dark: #405c3e;
-        --sage-light: #dfe8d5;
-        --lavender: #d9c8df;
-      }
-
-      body {
-        color: #f8f4e8;
-        background:
-          radial-gradient(ellipse at 14% 8%, rgba(216, 230, 203, .24), transparent 34%),
-          radial-gradient(ellipse at 88% 42%, rgba(217, 200, 223, .13), transparent 30%),
-          linear-gradient(145deg, #1e3424 0%, #405d3d 48%, #263d2a 100%);
-      }
-
-      .frame {
-        border-color: rgba(224, 210, 165, .9);
-        background: linear-gradient(145deg, #68845e, #2e4932);
-        box-shadow: 0 25px 80px rgba(12, 26, 15, .5), 0 0 30px rgba(225, 216, 177, .18);
-      }
-
-      .inner {
-        border-color: rgba(232, 220, 181, .65);
-        background: radial-gradient(ellipse at 50% 0%, rgba(242, 245, 225, .10), transparent 48%);
-      }
-
-      .corner, .motif, .lotus {
-        color: #eadbb0;
-        text-shadow: 0 0 9px rgba(255, 246, 211, .48), 0 0 20px rgba(213, 202, 158, .25);
-      }
-
-      .om {
-        color: #fff6dc;
-        text-shadow: 0 0 9px rgba(255, 248, 222, .55), 0 0 24px rgba(225, 211, 158, .35);
-      }
-
-      .eyebrow { color: #eadbb0; }
-
-      h1 {
-        color: #fff3d2;
-        background: linear-gradient(180deg, #fff9e8, #e8d9a9 68%, #c5ad73);
-        -webkit-background-clip: text;
-        background-clip: text;
-        filter: drop-shadow(0 3px 12px rgba(14, 31, 17, .3));
-      }
-
-      h2, .name {
-        color: #fff0c9;
-        text-shadow: 0 0 14px rgba(240, 229, 190, .18);
-      }
-
-      p { color: #f8f5e9; }
-
-      .rule {
-        background: linear-gradient(90deg, transparent, #e0d1a0, transparent);
-        box-shadow: 0 0 9px rgba(231, 218, 173, .35);
-      }
-
-      .detail {
-        border-color: rgba(226, 211, 164, .48);
-        background: linear-gradient(145deg, rgba(239, 244, 224, .12), rgba(255,255,255,.025));
-        box-shadow: 0 8px 24px rgba(11, 26, 14, .16), inset 0 1px rgba(255,255,255,.06);
-      }
-
-      .detail .label { color: #eadbb0; }
-      .detail .value { color: #fff9e9; }
-
-      .unit {
-        border-color: rgba(226, 211, 164, .72);
-        background: linear-gradient(145deg, rgba(238, 243, 222, .13), rgba(255,255,255,.035));
-        box-shadow: 0 5px 18px rgba(11, 26, 14, .16), 0 0 14px rgba(230, 216, 171, .08);
-      }
-
-      .unit strong { color: #fff1c9; text-shadow: 0 0 12px rgba(255, 242, 202, .35); }
-      .unit span { color: #f0e6c8; }
-
-      .btn {
-        color: #2d472f;
-        border-color: #e2d3a5;
-        background: linear-gradient(135deg, #fff5d8, #d7c28a);
-        box-shadow: 0 5px 16px rgba(9, 25, 12, .2), 0 0 13px rgba(232, 219, 173, .15);
-      }
-
-      .btn.secondary {
-        color: #fff1cf;
-        background: rgba(236, 241, 222, .07);
-        border-color: #d8c794;
-      }
-
-      .btn.secondary:hover {
-        color: #2e4932;
-        background: #f0e5bf;
-      }
-
-      .music-btn {
-        color: #304a32;
-        background: linear-gradient(135deg, #fff5d8, #d7c28a);
-        border-color: #e7d8ac;
-      }
-
-      .music-btn.playing {
-        color: #2d472f;
-        background: linear-gradient(135deg, #fff8e4, #d9c68f);
-      }
-
-      .footer { color: #eee5c9; }
-      .footer strong { color: #fff0c9; }
-
-      /* Starting-screen florals: layered hanging blossoms and side bouquets */
-      .door-intro {
-        background:
-          radial-gradient(ellipse at 50% 22%, rgba(255,255,255,.98), rgba(248,247,237,.97) 58%, #e5e2d6 100%);
-      }
-
-      .door-arch {
-        border-color: #fffdf5;
-        background: linear-gradient(180deg, #e6eadb, #f9f7ed);
-        box-shadow: 0 0 0 2px #d9d5c8, 0 12px 34px rgba(53, 69, 43, .15);
-      }
-
-      .door-frame {
-        background: linear-gradient(180deg, #dfe8d5, #d0ddc7);
-      }
-
-      .door-leaf {
-        background:
-          linear-gradient(90deg, rgba(30,58,32,.18), transparent 13%, transparent 88%, rgba(255,255,255,.13)),
-          linear-gradient(145deg, #8da984 0%, #789773 46%, #668761 100%);
-        border-color: #557653;
-        box-shadow: inset 0 0 0 5px rgba(230, 239, 216, .27), inset 0 0 25px rgba(28, 57, 32, .17);
-      }
-
-      .door-inset {
-        border-color: rgba(65, 101, 63, .82);
-        box-shadow: inset 0 0 0 4px rgba(225, 237, 211, .28), 0 0 0 1px rgba(242, 247, 231, .3);
-      }
-
-      .door-ring, .door-pull {
-        border-color: #d8c58d;
-      }
-
-      .door-column {
-        background: linear-gradient(90deg, #d9d5c8, #fffef7 35%, #ece8dc 82%, #d1cdbf);
-      }
-
-      .door-welcome {
-        color: #344b32;
-        border-color: rgba(255,255,255,.95);
-        background: rgba(255, 254, 246, .94);
-        box-shadow: 0 12px 36px rgba(45, 58, 38, .2), 0 0 25px rgba(255,255,255,.65);
-      }
-
-      .door-om { color: #718c66; }
-      .door-kicker { color: #829476; }
-      .door-welcome h2 { color: #405d3d; }
-      .door-welcome p { color: #5c6854; }
-      .door-welcome .open-btn {
-        color: #fffdf2;
-        background: linear-gradient(135deg, #91aa83, #58794f);
-        border-color: #d9c58a;
-        box-shadow: 0 5px 18px rgba(70,102,61,.3), 0 0 15px rgba(255,255,255,.45);
-      }
-      .door-hint { color: #7b806e; }
-
-      /* Extra floral canopy and cascading wisteria on the opening screen */
-      .door-scene::before,
-      .door-scene::after {
-        content: "✿ ❀ ✽ ❀ ✿";
-        position: absolute;
-        z-index: 6;
-        top: 10%;
-        width: 22%;
-        color: #e8d9e9;
-        font-size: clamp(19px, 4vw, 29px);
-        line-height: 1.7;
-        letter-spacing: 2px;
-        text-shadow: 0 1px 3px #fff, 0 0 12px rgba(255,255,255,.85);
-        pointer-events: none;
-        opacity: .96;
-      }
-      .door-scene::before {
-        left: -1%;
-        content: "✿\A ❀\A ✽\A ❀\A ✿";
-        white-space: pre;
-        transform: rotate(-7deg);
-      }
-      .door-scene::after {
-        right: -1%;
-        content: "❀\A ✿\A ❀\A ✽\A ❀";
-        white-space: pre;
-        transform: rotate(7deg);
-      }
-
-      .garland {
-        color: #e5d4e8;
-        text-shadow: 0 1px 3px #fff, 0 0 10px rgba(255,255,255,.9);
-      }
-      .garland-top {
-        color: #f0e5ed;
-        font-size: clamp(21px, 4.5vw, 31px);
-        letter-spacing: 4px;
-      }
-      .garland-left, .garland-right {
-        color: #d9c5df;
-        font-size: 20px;
-        text-shadow: 0 1px 3px #fff, 0 0 12px rgba(255,255,255,.95);
-      }
-
-      .door-planter {
-        filter: drop-shadow(0 7px 6px rgba(37,48,30,.22));
-      }
-
-      @media (max-width: 600px) {
-        .door-scene::before, .door-scene::after {
-          top: 11%;
-          font-size: 18px;
-          line-height: 1.8;
-        }
-        .garland-top { font-size: 19px; letter-spacing: 2px; }
-        .garland-left, .garland-right { font-size: 15px; }
-      }
-
-
-      /* ==========================================
-         HOUSEWARMING CELEBRATION DESIGN POLISH
-         Floral, welcoming, elegant and coordinated with sage/ivory.
-      ========================================== */
-
-      .frame {
-        padding: 13px;
-        border-radius: 28px;
-        background:
-          linear-gradient(145deg, rgba(140, 166, 126, .96), rgba(45, 73, 49, .99));
-        border: 1px solid rgba(239, 229, 194, .92);
-        box-shadow:
-          0 28px 85px rgba(14, 32, 17, .42),
-          0 0 0 5px rgba(224, 232, 211, .10),
-          0 0 36px rgba(232, 223, 186, .18);
-      }
-
-      .inner {
-        overflow: hidden;
-        padding: 34px 24px 30px;
-        border-radius: 19px;
-        border: 1px solid rgba(239, 231, 203, .72);
-        background:
-          radial-gradient(ellipse at 50% 0%, rgba(249, 247, 229, .12), transparent 45%),
-          linear-gradient(180deg, rgba(255,255,255,.035), rgba(21,48,27,.08));
-      }
-
-      .inner::before,
-      .inner::after {
-        content: "❀  ✿  ❀";
-        position: absolute;
-        color: rgba(236, 220, 226, .82);
-        font-size: 16px;
-        letter-spacing: 7px;
-        pointer-events: none;
-        text-shadow: 0 0 12px rgba(255,255,255,.22);
-      }
-
-      .inner::before { top: 17px; left: 50%; transform: translateX(-50%); }
-      .inner::after { bottom: 15px; left: 50%; transform: translateX(-50%); }
-
-      .floral-canopy {
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        gap: clamp(7px, 3vw, 17px);
-        margin: 2px auto 7px;
-        color: #e9dce9;
-        font-size: clamp(18px, 4vw, 25px);
-        text-shadow: 0 0 10px rgba(255,255,255,.45), 0 2px 4px rgba(30,55,34,.22);
-      }
-
-      .floral-canopy span:nth-child(2),
-      .floral-canopy span:nth-child(4) {
-        color: #f4e9cf;
-        transform: translateY(5px);
-        font-size: 1.18em;
-      }
-
-      .home-emblem {
-        width: min(190px, 55%);
-        margin: 5px auto 0;
-        color: #e6d6a8;
-        filter: drop-shadow(0 3px 8px rgba(13,35,18,.25));
-        opacity: .96;
-      }
+      .open-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(50, 85, 48, 0.45); }
+      .open-btn:disabled { opacity: 0.75; transform: none; cursor: default; }
 
-      .home-emblem svg {
+      .door-hint {
         display: block;
-        width: 100%;
-        height: auto;
+        margin-top: 8px;
+        font-family: Arial, sans-serif;
+        font-size: 10px;
+        letter-spacing: 1.2px;
+        color: #8a9480;
+        text-transform: uppercase;
       }
 
-      .auspicious-ribbon {
-        display: inline-flex;
-        align-items: center;
-        gap: 12px;
-        margin: 9px auto 4px;
-        padding: 7px 19px;
-        border: 1px solid rgba(234, 221, 179, .62);
-        border-radius: 999px;
-        color: #f5e8c5;
-        background: linear-gradient(90deg, rgba(241,232,202,.04), rgba(241,232,202,.14), rgba(241,232,202,.04));
-        font-family: "Noto Serif Devanagari", serif;
-        font-size: 15px;
-        letter-spacing: .5px;
-        box-shadow: 0 0 18px rgba(238,224,185,.08);
-      }
-
-      .auspicious-ribbon span {
-        color: #e7d39c;
-        font-size: 13px;
-      }
-
-      .family-caption {
-        max-width: 380px;
-        margin: -1px auto 5px;
-        color: #e9e4ce;
-        font-size: 14px;
-        font-style: italic;
-        letter-spacing: .35px;
-      }
-
-      .detail {
+      /* ─────────────────────────────────────────────
+         PAGE LAYOUT
+      ───────────────────────────────────────────── */
+      .page {
         position: relative;
-        overflow: hidden;
-        padding: 19px 13px;
-        border: 1px solid rgba(231, 218, 174, .58);
-        border-radius: 17px;
-        background:
-          linear-gradient(145deg, rgba(249,247,229,.13), rgba(255,255,255,.035));
-        box-shadow:
-          0 9px 25px rgba(15, 35, 18, .12),
-          inset 0 1px rgba(255,255,255,.08);
+        z-index: 2;
+        width: min(calc(100% - 20px), 680px);
+        margin: 16px auto 24px;
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 1.1s ease 0.1s, transform 1.1s ease 0.1s;
       }
 
-      .detail::before {
+      .page.show {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ─────────────────────────────────────────────
+         INVITATION FRAME
+      ───────────────────────────────────────────── */
+      .frame {
+        position: relative;
+        padding: 9px;
+        border-radius: var(--r-card);
+        border: 1px solid rgba(210, 180, 100, 0.85);
+        background: linear-gradient(145deg, #c8a85a 0%, #4a7050 20%, #2a4a30 60%, #1a3220 100%);
+        box-shadow:
+          0 30px 90px rgba(8, 22, 12, 0.6),
+          0 0 0 1px rgba(220, 190, 120, 0.15),
+          0 0 50px rgba(100, 160, 100, 0.08);
+      }
+
+      /* Shimmer border */
+      .frame::before {
         content: "";
         position: absolute;
-        inset: 0 0 auto;
-        height: 3px;
-        background: linear-gradient(90deg, transparent, rgba(238,224,184,.75), transparent);
+        inset: -1px;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(
+          135deg,
+          #f4e4a8 0%,
+          #c09840 20%,
+          transparent 40%,
+          #e8d490 70%,
+          #9e7830 100%
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        pointer-events: none;
+        opacity: 0.8;
       }
 
-      .detail .label {
-        font-size: 10px;
-        letter-spacing: 2px;
-      }
-
-      .detail .value {
-        font-size: 18px;
-        line-height: 1.55;
-        font-weight: 600;
-      }
-
-      .detail.address .value {
-        font-size: 17px;
-      }
-
-      .countdown {
-        max-width: 470px;
-        margin: 20px auto 25px;
-      }
-
-      .unit {
-        border-radius: 14px;
-        padding: 13px 6px;
-        backdrop-filter: blur(5px);
-      }
-
-      .unit strong {
-        font-family: "Cormorant Garamond", serif;
-        font-size: 31px;
-      }
-
-      .actions {
-        max-width: 490px;
-        margin: 23px auto 10px;
-      }
-
-      .actions .btn {
-        min-height: 49px;
-        padding: 13px 19px;
-        border-radius: 13px;
-        font-weight: 700;
-        letter-spacing: .15px;
-      }
-
-      .closing-florals {
-        margin: 19px auto 4px;
-        color: #e8d8e8;
-        font-size: 25px;
-        letter-spacing: 7px;
-        text-shadow: 0 0 13px rgba(255,255,255,.25);
-      }
-
-      .footer {
-        padding-top: 7px;
-        line-height: 1.8;
-      }
-
-      .footer strong {
-        font-size: 21px;
-        letter-spacing: .3px;
-      }
-
-      @media (max-width: 600px) {
-        .page {
-          width: calc(100% - 16px);
-          margin: 12px auto calc(86px + env(safe-area-inset-bottom));
-        }
-
-        .frame { padding: 7px; border-radius: 21px; }
-        .inner { padding: 28px 12px 26px; border-radius: 15px; }
-        .home-emblem { width: min(160px, 52%); }
-        .auspicious-ribbon { font-size: 14px; padding: 7px 14px; }
-        .family-caption { font-size: 13px; line-height: 1.5; }
-        .detail { padding: 14px 7px; border-radius: 13px; }
-        .detail .value { font-size: 15px; }
-        .detail.address .value { font-size: 15px; }
-        .unit { padding: 10px 2px; border-radius: 10px; }
-        .unit strong { font-size: 24px; }
-        .actions { display: grid; grid-template-columns: 1fr; gap: 9px; }
-        .actions .btn { width: 100%; min-height: 49px; }
-        .footer strong { font-size: 19px; }
-        .inner::before, .inner::after { font-size: 12px; letter-spacing: 4px; }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .detail, .btn, .particle { transition: none !important; animation: none !important; }
-      }
-
-    
-      /* ==========================================
-         GENERATED FLORAL INVITATION BACKGROUND
-         The entrance remains animated; this artwork is revealed after the doors open.
-      ========================================== */
-      .frame {
-        padding: 9px;
-        border: 1px solid #c7ad72;
-        border-radius: 22px;
-        background: linear-gradient(145deg, #f8f1df, #d8c99f);
-        box-shadow: 0 22px 65px rgba(43, 54, 34, .24), 0 0 0 4px rgba(255,255,255,.24);
-      }
-
-      .inner {
-        color: #35472e;
-        border: 1px solid rgba(166, 139, 79, .62);
-        background-color: #fff9eb;
-        background-image:
-          linear-gradient(rgba(255, 251, 239, .12), rgba(255, 251, 239, .12)),
-          url("./assets/invitation-background.jpg");
-        background-position: center top;
-        background-repeat: no-repeat;
-        background-size: 100% 100%;
-        box-shadow: inset 0 0 0 5px rgba(255,255,255,.20);
-      }
-
-      .inner::before,
-      .inner::after {
-        color: rgba(154, 126, 65, .72);
-        text-shadow: 0 1px 5px rgba(255,255,255,.8);
-      }
-
-      .corner, .motif, .lotus, .closing-florals {
-        color: #a8894b;
-        text-shadow: 0 1px 5px rgba(255,255,255,.9), 0 0 12px rgba(189,157,91,.24);
-      }
-
-      .home-emblem { color: #9c8046; }
-      .auspicious-ribbon {
-        color: #526d43;
-        border-color: rgba(173, 145, 83, .62);
-        background: rgba(255, 252, 239, .78);
-        box-shadow: 0 3px 14px rgba(117, 95, 52, .08);
-      }
-      .auspicious-ribbon span { color: #a8894b; }
-
-      .om {
-        color: #4c6840;
-        text-shadow: 0 1px 7px rgba(255,255,255,.9);
-      }
-
-      .eyebrow { color: #75804d; }
-
-      h1 {
-        color: #3f5935;
-        background: none;
-        -webkit-text-fill-color: currentColor;
-        filter: none;
-        text-shadow: 0 2px 8px rgba(255,255,255,.7);
-      }
-
-      h2, .name {
-        color: #435d39;
-        text-shadow: 0 1px 8px rgba(255,255,255,.85);
-      }
-
-      p, .intro, .family-caption {
-        color: #4b5140;
-        text-shadow: 0 1px 5px rgba(255,255,255,.88);
-      }
-
-      .family-caption { color: #68704f; }
-
-      .rule {
-        background: linear-gradient(90deg, transparent, #b59a60, transparent);
-        box-shadow: 0 1px 5px rgba(255,255,255,.75);
-      }
-
-      .detail {
-        border: 1px solid rgba(174, 148, 91, .72);
-        background: rgba(255, 253, 243, .82);
-        box-shadow: 0 6px 18px rgba(74, 75, 49, .08), inset 0 1px rgba(255,255,255,.8);
-        backdrop-filter: blur(3px);
-      }
-      .detail::before {
-        background: linear-gradient(90deg, transparent, rgba(180,151,89,.7), transparent);
-      }
-      .detail .label { color: #7b8252; }
-      .detail .value { color: #384a32; }
-
-      .unit {
-        border-color: rgba(174, 148, 91, .78);
-        background: rgba(255, 253, 243, .86);
-        box-shadow: 0 5px 16px rgba(74,75,49,.08), inset 0 1px rgba(255,255,255,.9);
-      }
-      .unit strong { color: #435d39; text-shadow: none; }
-      .unit span { color: #77754f; }
-
-      .btn {
-        color: #fffdf3;
-        border-color: #a58a51;
-        background: linear-gradient(135deg, #7f986e, #4e6b45);
-        box-shadow: 0 5px 16px rgba(63,83,49,.2), inset 0 1px rgba(255,255,255,.3);
-      }
-      .btn.secondary {
-        color: #50683f;
-        border-color: #a58a51;
-        background: rgba(255, 253, 243, .88);
-      }
-      .btn.secondary:hover {
-        color: #fffdf3;
-        background: #617d55;
-      }
-
-      .footer { color: #596348; }
-      .footer strong { color: #405b36; text-shadow: 0 1px 5px rgba(255,255,255,.9); }
-
-      @media (max-width: 600px) {
-        .frame { padding: 6px; border-radius: 17px; }
-        .inner { background-size: 100% 100%; }
-        .detail, .unit { backdrop-filter: none; }
-      }
-
-    
-      /* User-provided floral stationery background for the invitation card */
-      .frame {
-        background: linear-gradient(145deg, #526b48, #263f2d);
-        border: 1px solid #c4a96d;
-        box-shadow: 0 22px 65px rgba(27, 44, 28, .25), 0 0 0 4px rgba(255,255,255,.16);
-      }
-
-      .inner {
-        background-color: #fff8e9;
-        background-image:
-          linear-gradient(rgba(255, 250, 238, .10), rgba(255, 250, 238, .10)),
-          url("./assets/invitation-background.jpg");
-        background-position: center center;
-        background-repeat: no-repeat;
-        background-size: 100% 100%;
-        border-color: rgba(174, 145, 82, .72);
-        color: #3f5736;
-      }
-
-      .inner::before, .inner::after {
-        color: rgba(157, 127, 67, .72);
-        text-shadow: 0 1px 5px rgba(255,255,255,.85);
-      }
-
-      .corner, .motif, .lotus, .closing-florals {
-        color: #a8894b;
-        text-shadow: 0 1px 5px rgba(255,255,255,.9);
-      }
-
-      .home-emblem { color: #9c8046; }
-      .auspicious-ribbon {
-        color: #526d43;
-        border-color: rgba(173,145,83,.62);
-        background: rgba(255,252,239,.78);
-      }
-      .om, h1, h2, .name, .footer, .footer strong {
-        color: #405b36;
-        text-shadow: 0 1px 6px rgba(255,255,255,.82);
-      }
-      h1 {
-        background: none;
-        -webkit-text-fill-color: currentColor;
-        filter: none;
-      }
-      .eyebrow { color: #78804f; }
-      p, .intro, .family-caption {
-        color: #4b5140;
-        text-shadow: 0 1px 5px rgba(255,255,255,.9);
-      }
-      .rule {
-        background: linear-gradient(90deg, transparent, #b59a60, transparent);
-      }
-      .detail {
-        background: rgba(255,253,243,.86);
-        border-color: rgba(174,148,91,.72);
-        box-shadow: 0 6px 18px rgba(74,75,49,.08);
-      }
-      .detail .label { color: #7b8252; }
-      .detail .value { color: #384a32; }
-      .unit {
-        background: rgba(255,253,243,.88);
-        border-color: rgba(174,148,91,.78);
-      }
-      .unit strong { color: #435d39; text-shadow: none; }
-      .unit span { color: #77754f; }
-      .btn {
-        color: #fffdf3;
-        border-color: #a58a51;
-        background: linear-gradient(135deg, #7f986e, #4e6b45);
-      }
-      .btn.secondary {
-        color: #50683f;
-        border-color: #a58a51;
-        background: rgba(255,253,243,.92);
-      }
-      .footer { color: #596348; }
-
-      @media (max-width: 600px) {
-        .inner { background-size: 100% 100%; }
-      }
-
-    
-      /* =========================================================
-         MOBILE LAYOUT FIX
-         Use undistorted top/bottom artwork panels, a clean centre,
-         and a music control that never floats over invitation text.
-      ========================================================= */
-
-      html, body {
-        width: 100%;
-        max-width: 100%;
-        overflow-x: hidden;
-      }
-
-      body {
-        background: linear-gradient(180deg, #29432e, #203a29);
-      }
-
-      .page {
-        width: min(calc(100% - 20px), 680px);
-        margin: 14px auto 18px;
-        padding: 0;
-      }
-
-      .frame {
-        width: 100%;
-        padding: 7px;
-        border-radius: 22px;
-        background: linear-gradient(145deg, #d8c18a, #526f4c 25%, #29452f 100%);
-      }
-
+      /* ─────────────────────────────────────────────
+         INNER CARD WITH BACKGROUND IMAGE
+      ───────────────────────────────────────────── */
       .inner {
         position: relative;
-        width: 100%;
-        height: auto;
-        min-height: 0;
         overflow: hidden;
-        padding: clamp(28px, 6vw, 44px) clamp(14px, 4vw, 30px) 30px;
-        border-radius: 16px;
-        background-color: #fff8e9;
+        padding: clamp(32px, 7vw, 50px) clamp(16px, 5vw, 36px) clamp(28px, 6vw, 44px);
+        border-radius: var(--r-inner);
+        text-align: center;
+        border: 1px solid rgba(180, 148, 72, 0.6);
+        background-color: #faf5e8;
         background-image:
-          linear-gradient(rgba(255, 250, 238, .10), rgba(255, 250, 238, .10)),
           url("./assets/invitation-top.jpg"),
           url("./assets/invitation-bottom.jpg");
-        background-position:
-          center center,
-          center top,
-          center bottom;
-        background-repeat:
-          no-repeat,
-          no-repeat,
-          no-repeat;
-        background-size:
-          100% 100%,
-          100% auto,
-          100% auto;
-        border: 1px solid rgba(174, 145, 82, .72);
-        box-shadow: inset 0 0 0 4px rgba(255,255,255,.18);
+        background-position: center top, center bottom;
+        background-repeat: no-repeat, no-repeat;
+        background-size: 100% auto, 100% auto;
+        box-shadow:
+          inset 0 0 0 4px rgba(255,255,255,0.22),
+          inset 0 0 60px rgba(230, 210, 150, 0.08);
       }
 
-      /* Keep the artwork at its natural ratio; no 100% 100% stretching. */
-      .inner::before,
-      .inner::after {
+      /* Soft white overlay so content stays readable over artwork */
+      .inner::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          linear-gradient(
+            to bottom,
+            rgba(252, 247, 232, 0.55) 0%,
+            rgba(252, 248, 235, 0.3) 30%,
+            rgba(252, 248, 235, 0.3) 70%,
+            rgba(252, 247, 232, 0.55) 100%
+          );
         pointer-events: none;
         z-index: 0;
       }
 
-      .inner > :not(.corner) {
-        position: relative;
-        z-index: 1;
+      /* Ensure all inner content sits above overlay */
+      .inner > * { position: relative; z-index: 1; }
+
+      /* ─────────────────────────────────────────────
+         CORNER ORNAMENTS
+      ───────────────────────────────────────────── */
+      .corner {
+        position: absolute;
+        z-index: 2;
+        color: var(--gold);
+        font-size: 20px;
+        line-height: 1;
+        text-shadow: 0 0 8px rgba(201,168,76,0.6), 0 1px 4px rgba(255,255,255,0.8);
+        animation: cornerTwinkle 4s ease-in-out infinite alternate;
       }
 
-      .floral-canopy {
-        margin-top: 2px;
+      .top-left     { top:  10px; left:  14px; }
+      .top-right    { top:  10px; right: 14px; animation-delay: 1s; }
+      .bottom-left  { bottom: 10px; left:  14px; animation-delay: 1.8s; }
+      .bottom-right { bottom: 10px; right: 14px; animation-delay: 2.6s; }
+
+      @keyframes cornerTwinkle {
+        from { opacity: 0.55; text-shadow: 0 0 5px rgba(201,168,76,0.3); }
+        to   { opacity: 1;    text-shadow: 0 0 14px rgba(201,168,76,0.9), 0 0 28px rgba(232,204,130,0.5); }
       }
 
-      .home-emblem {
-        width: min(170px, 48%);
-        margin: 6px auto 2px;
+      /* ─────────────────────────────────────────────
+         TYPOGRAPHY SYSTEM
+      ───────────────────────────────────────────── */
+      .motif {
+        font-size: 20px;
+        letter-spacing: 10px;
+        color: var(--gold-deep);
+        text-shadow: 0 1px 6px rgba(255,255,255,0.9);
+        margin: 6px 0;
+      }
+
+      .floral-row {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(6px, 2.5vw, 14px);
+        margin: 4px auto;
+        font-size: clamp(18px, 4vw, 24px);
+        color: rgba(140, 108, 50, 0.75);
+        text-shadow: 0 1px 4px rgba(255,255,255,0.85);
+      }
+
+      .om {
+        font-family: "Noto Serif Devanagari", serif;
+        font-size: clamp(22px, 5vw, 30px);
+        color: #3d5c36;
+        text-shadow: 0 1px 8px rgba(255,255,255,0.9), 0 0 20px rgba(90,130,80,0.25);
+        margin: 14px 0 5px;
+        line-height: 1.4;
+      }
+
+      .eyebrow {
+        font-family: Arial, sans-serif;
+        font-size: 10.5px;
+        letter-spacing: 2.8px;
+        text-transform: uppercase;
+        color: var(--text-soft);
+        margin: 2px 0 8px;
       }
 
       h1 {
-        font-size: clamp(38px, 10vw, 54px);
-        line-height: 1.16;
-        margin: 12px 0 6px;
+        font-family: "Noto Serif Devanagari", serif;
+        font-size: clamp(44px, 11vw, 68px);
+        font-weight: 500;
+        line-height: 1.2;
+        color: #2e4c28;
+        text-shadow:
+          0 2px 10px rgba(255,255,255,0.8),
+          0 4px 20px rgba(100,150,90,0.2);
+        margin: 14px 0 6px;
       }
 
       h2 {
-        font-size: clamp(22px, 6vw, 29px);
+        font-size: clamp(22px, 5.5vw, 32px);
+        font-weight: 500;
+        color: #364e2e;
+        text-shadow: 0 1px 8px rgba(255,255,255,0.75);
+        margin: 6px 0;
         line-height: 1.35;
+      }
+
+      p {
+        font-size: clamp(15px, 3.8vw, 17px);
+        line-height: 1.85;
+        color: #485040;
+        text-shadow: 0 1px 5px rgba(255,255,255,0.85);
+        margin: 10px 0;
       }
 
       .intro {
-        font-size: clamp(15px, 4vw, 18px);
-        line-height: 1.8;
+        max-width: 480px;
+        margin: 14px auto;
+        font-size: clamp(15px, 4vw, 17px);
+      }
+
+      .name-block {
+        margin: 20px 0 6px;
       }
 
       .name {
-        font-size: clamp(22px, 6vw, 30px);
-        line-height: 1.35;
+        font-size: clamp(24px, 6.5vw, 36px);
+        font-weight: 600;
+        color: #2e4a28;
+        text-shadow: 0 1px 8px rgba(255,255,255,0.85);
+        line-height: 1.3;
         overflow-wrap: anywhere;
       }
 
       .family-caption {
         font-size: 13px;
-        line-height: 1.6;
+        font-style: italic;
+        color: #627060;
+        text-shadow: 0 1px 5px rgba(255,255,255,0.85);
+        letter-spacing: 0.3px;
+        margin-top: 4px;
       }
 
+      .auspicious-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 20px;
+        margin: 10px auto 6px;
+        border-radius: var(--r-pill);
+        border: 1px solid rgba(170, 140, 70, 0.55);
+        background: rgba(255, 252, 238, 0.82);
+        color: #445838;
+        font-family: "Noto Serif Devanagari", serif;
+        font-size: 15px;
+        letter-spacing: 0.4px;
+        box-shadow: 0 3px 14px rgba(100,120,70,0.1), 0 0 20px rgba(255,255,255,0.4);
+      }
+
+      .auspicious-pill .dot { color: var(--gold); font-size: 13px; }
+
+      .rule {
+        width: min(88%, 380px);
+        height: 1px;
+        margin: 22px auto;
+        background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        box-shadow: 0 0 8px rgba(201,168,76,0.4);
+      }
+
+      .lotus {
+        font-size: 24px;
+        letter-spacing: 10px;
+        color: var(--gold-deep);
+        text-shadow: 0 1px 5px rgba(255,255,255,0.9);
+        margin: 14px 0;
+      }
+
+      /* ─────────────────────────────────────────────
+         HOME SVG EMBLEM
+      ───────────────────────────────────────────── */
+      .home-emblem {
+        width: min(180px, 50%);
+        margin: 6px auto 4px;
+        color: #8c7040;
+        filter:
+          drop-shadow(0 2px 6px rgba(255,255,255,0.7))
+          drop-shadow(0 4px 12px rgba(80,100,55,0.2));
+        opacity: 0.92;
+      }
+
+      .home-emblem svg { display: block; width: 100%; height: auto; }
+
+      /* ─────────────────────────────────────────────
+         DETAIL CARDS
+      ───────────────────────────────────────────── */
       .details {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 11px;
         width: 100%;
         margin: 22px auto;
       }
 
       .detail {
-        min-width: 0;
-        padding: 15px 9px;
-        border-radius: 14px;
-        background: rgba(255, 253, 244, .94);
-        backdrop-filter: none;
+        position: relative;
+        overflow: hidden;
+        padding: 17px 12px;
+        border-radius: 15px;
+        border: 1px solid rgba(170, 142, 74, 0.65);
+        background: rgba(255, 253, 242, 0.9);
+        box-shadow:
+          0 6px 20px rgba(70, 90, 50, 0.1),
+          inset 0 1px rgba(255,255,255,0.9);
+        transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
       }
 
-      .detail.address {
-        grid-column: 1 / -1;
+      /* Top accent line */
+      .detail::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 10%; right: 10%;
+        height: 2px;
+        background: linear-gradient(90deg, transparent, rgba(190,158,80,0.75), transparent);
+        border-radius: var(--r-pill);
       }
+
+      /* Shimmer on hover */
+      .detail::after {
+        content: "";
+        position: absolute;
+        top: -80%; left: -70%;
+        width: 50%; height: 260%;
+        transform: rotate(22deg);
+        background: linear-gradient(90deg, transparent, rgba(255,248,215,0.18), transparent);
+        transition: left 0.65s ease;
+        pointer-events: none;
+      }
+
+      .detail:hover {
+        transform: translateY(-4px);
+        border-color: rgba(190,158,80,0.9);
+        box-shadow: 0 12px 28px rgba(70,90,50,0.16), 0 0 20px rgba(190,158,80,0.1);
+      }
+
+      .detail:hover::after { left: 130%; }
+
+      .detail.address { grid-column: 1 / -1; }
 
       .detail .label {
-        font-size: clamp(9px, 2.7vw, 11px);
-        letter-spacing: 1.2px;
+        font-family: Arial, sans-serif;
+        font-size: 9.5px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+        color: var(--text-soft);
+        margin-bottom: 8px;
       }
 
       .detail .value {
-        font-size: clamp(14px, 3.8vw, 17px);
-        line-height: 1.55;
+        font-size: clamp(15px, 4vw, 18px);
+        font-weight: 600;
+        color: var(--text-dark);
+        line-height: 1.5;
         overflow-wrap: anywhere;
       }
 
+      .detail.address .value { font-size: clamp(14px, 3.8vw, 17px); }
+
+      .detail .icon {
+        display: inline-block;
+        margin-bottom: 6px;
+        font-size: 20px;
+        line-height: 1;
+      }
+
+      /* ─────────────────────────────────────────────
+         COUNTDOWN
+      ───────────────────────────────────────────── */
       .countdown {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
-        gap: clamp(5px, 1.7vw, 9px);
+        gap: clamp(6px, 1.8vw, 10px);
         width: 100%;
-        margin: 18px auto 22px;
+        margin: 18px auto 24px;
       }
 
       .unit {
-        min-width: 0;
-        width: auto;
-        padding: 12px 3px 10px;
-        background: rgba(255, 253, 244, .96);
-        backdrop-filter: none;
+        padding: 14px 4px 12px;
+        border-radius: 13px;
+        border: 1px solid rgba(170,142,74,0.7);
+        background: rgba(255, 253, 242, 0.92);
+        box-shadow:
+          0 5px 18px rgba(70,90,50,0.1),
+          inset 0 1px rgba(255,255,255,0.9);
+        text-align: center;
       }
 
       .unit strong {
-        font-size: clamp(19px, 6vw, 27px);
-        line-height: 1.2;
+        display: block;
+        font-family: "Cormorant Garamond", serif;
+        font-size: clamp(22px, 6vw, 32px);
+        font-weight: 600;
+        color: var(--text-dark);
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
       }
 
       .unit span {
-        font-size: clamp(8px, 2.2vw, 10px);
-        letter-spacing: .5px;
+        display: block;
+        margin-top: 5px;
+        font-family: Arial, sans-serif;
+        font-size: clamp(7.5px, 2vw, 9.5px);
+        letter-spacing: 0.8px;
+        text-transform: uppercase;
+        color: var(--text-soft);
       }
 
+      /* ─────────────────────────────────────────────
+         BUTTONS
+      ───────────────────────────────────────────── */
       .actions {
         display: grid;
         grid-template-columns: 1fr;
         gap: 10px;
         width: 100%;
-        margin: 22px auto 12px;
+        margin: 22px auto 10px;
       }
 
-      .actions .btn {
-        width: 100%;
+      .btn {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
         min-height: 52px;
-        border-radius: 14px;
-        font-size: 15px;
+        padding: 13px 20px;
+        border-radius: var(--r-btn);
+        border: 1.5px solid var(--gold);
+        text-decoration: none;
+        font-size: 14.5px;
+        font-weight: 700;
+        letter-spacing: 0.2px;
+        cursor: pointer;
+        transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
       }
 
-      .footer {
-        margin-top: 18px;
-        padding-bottom: 8px;
-        line-height: 1.7;
+      .btn-primary {
+        color: #fefdf5;
+        background: linear-gradient(135deg, #72a06a 0%, #4e7250 55%, #3a5840 100%);
+        box-shadow:
+          0 6px 20px rgba(55, 90, 50, 0.3),
+          inset 0 1px rgba(255,255,255,0.3);
       }
 
-      /* Music toggle now sits after the invitation instead of covering it. */
-      .music-btn {
-        position: relative !important;
-        display: flex;
-        width: fit-content;
-        min-width: 150px;
-        min-height: 48px;
-        margin: 12px 18px calc(22px + env(safe-area-inset-bottom)) auto;
-        right: auto !important;
-        bottom: auto !important;
-        z-index: 2;
-        border-radius: 999px;
-        box-shadow: 0 6px 18px rgba(0,0,0,.18);
+      .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(55, 90, 50, 0.4), 0 0 20px rgba(130,180,120,0.2);
       }
 
-      @media (max-width: 380px) {
-        .page {
-          width: calc(100% - 14px);
-          margin-top: 8px;
-        }
-
-        .frame { padding: 5px; }
-        .inner { padding: 25px 10px 24px; }
-        .details { gap: 7px; }
-        .detail { padding: 12px 6px; }
-        .actions .btn { min-height: 49px; font-size: 14px; }
+      .btn-outline {
+        color: #345030;
+        background: rgba(255, 253, 242, 0.88);
+        border-color: rgba(165, 138, 70, 0.75);
+        box-shadow: 0 4px 14px rgba(70,90,50,0.1), inset 0 1px rgba(255,255,255,0.9);
       }
 
-      @media (min-width: 700px) {
-        .inner {
-          background-size: 100% 100%, 100% auto, 100% auto;
-          padding: 42px 30px 34px;
-        }
+      .btn-outline:hover {
+        transform: translateY(-3px);
+        background: rgba(255, 253, 242, 0.96);
+        box-shadow: 0 10px 24px rgba(70,90,50,0.18);
       }
 
-    
-      /* Gentle gift note with floral accents */
+      .btn:focus-visible {
+        outline: 2.5px solid var(--gold);
+        outline-offset: 3px;
+      }
+
+      /* ─────────────────────────────────────────────
+         GIFT NOTE
+      ───────────────────────────────────────────── */
       .gift-note {
         display: flex;
         align-items: center;
         justify-content: center;
         flex-wrap: wrap;
-        gap: 9px;
+        gap: 8px;
         width: fit-content;
         max-width: 100%;
         margin: 14px auto 8px;
-        padding: 9px 15px;
-        border: 1px solid rgba(174, 148, 91, .58);
-        border-radius: 999px;
-        color: #596b48;
-        background: rgba(255, 252, 239, .88);
-        box-shadow: 0 4px 13px rgba(74, 75, 49, .08);
-        font-size: 20px;
-        line-height: 1.45;
+        padding: 10px 18px;
+        border-radius: var(--r-pill);
+        border: 1px solid rgba(170, 142, 74, 0.5);
+        background: rgba(255, 252, 238, 0.86);
+        color: var(--text-mid);
+        font-size: 14px;
+        line-height: 1.5;
         text-align: center;
+        box-shadow: 0 4px 14px rgba(70,90,50,0.08);
+        text-shadow: 0 1px 4px rgba(255,255,255,0.8);
       }
 
-      .gift-note strong {
-        color: #435d39;
+      .gift-note strong { color: var(--text-dark); }
+      .gift-note-icon   { color: var(--gold-deep); font-size: 15px; }
+
+      /* ─────────────────────────────────────────────
+         FOOTER
+      ───────────────────────────────────────────── */
+      .footer {
+        margin-top: 20px;
+        padding-bottom: 6px;
+        font-size: 16px;
+        line-height: 1.8;
+        color: var(--text-mid);
+        text-shadow: 0 1px 5px rgba(255,255,255,0.85);
       }
 
-      .gift-note-flower {
-        color: #b19454;
-        font-size: 17px;
-        line-height: 1;
+      .footer strong {
+        font-size: 20px;
+        color: var(--text-dark);
+        display: block;
+        margin-top: 3px;
       }
 
+      /* ─────────────────────────────────────────────
+         MUSIC BUTTON
+      ───────────────────────────────────────────── */
+      .music-btn {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: fit-content;
+        min-width: 148px;
+        min-height: 48px;
+        margin: 10px 16px 24px auto;
+        padding: 11px 20px;
+        border-radius: var(--r-pill);
+        border: 1.5px solid rgba(165, 138, 70, 0.75);
+        background: rgba(255, 253, 242, 0.88);
+        color: #384e32;
+        font-size: 13.5px;
+        font-weight: 600;
+        box-shadow: 0 6px 20px rgba(10,28,15,0.2);
+        transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+        cursor: pointer;
+        z-index: 2;
+      }
+
+      .music-btn.playing {
+        background: linear-gradient(135deg, #6e9e68, #4a6e45);
+        color: #fefdf5;
+        border-color: var(--gold);
+        box-shadow: 0 6px 20px rgba(55,90,50,0.3), 0 0 18px rgba(130,180,120,0.25);
+      }
+
+      .music-btn:hover { transform: translateY(-2px); }
+      .music-btn:focus-visible { outline: 2.5px solid var(--gold); outline-offset: 3px; }
+
+      .music-note { font-size: 17px; }
+
+      .music-btn.playing .music-note {
+        animation: notePulse 1s ease-in-out infinite alternate;
+      }
+
+      @keyframes notePulse {
+        to { transform: scale(1.3) rotate(-10deg); }
+      }
+
+      /* ─────────────────────────────────────────────
+         RESPONSIVE
+      ───────────────────────────────────────────── */
       @media (max-width: 600px) {
-        .gift-note {
-          gap: 6px;
-          margin: 12px auto 7px;
-          padding: 8px 11px;
-          font-size: 20px;
+        body { background-attachment: scroll; }
+
+        body::before { width: 220px; height: 220px; filter: blur(55px); }
+        body::after  { width: 180px; height: 180px; filter: blur(50px); }
+
+        .page { width: calc(100% - 16px); margin: 10px auto 20px; }
+
+        .frame { padding: 6px; border-radius: 18px; }
+
+        .inner {
+          padding: 28px 12px 26px;
           border-radius: 13px;
+          background-size: 100% auto, 100% auto;
         }
-        .gift-note-flower { font-size: 15px; }
+
+        .door-scene { width: 100%; height: min(94dvh, 780px); min-height: 530px; }
+        .door-arch  { width: 86%; border-width: 9px; }
+        .door-welcome { width: 88%; padding: 14px 14px 12px; }
+        .door-welcome h2 { font-size: 19px; }
+        .door-scene::before, .door-scene::after { font-size: 15px; }
+        .garland-top { font-size: 15px; letter-spacing: 2px; }
+        .garland-left, .garland-right { font-size: 12px; }
+
+        .floral-row { font-size: 16px; }
+        .home-emblem { width: min(155px, 48%); }
+        .lotus { font-size: 20px; letter-spacing: 7px; }
+
+        .detail  { padding: 13px 8px; border-radius: 12px; }
+        .unit    { padding: 11px 2px 10px; border-radius: 10px; }
+
+        .music-btn { margin: 10px auto 20px; min-width: 140px; }
       }
 
+      @media (max-width: 380px) {
+        .page { width: calc(100% - 12px); }
+        .inner { padding: 24px 10px 22px; }
+        .details { gap: 7px; }
+        .detail .value { font-size: 14px; }
+        .unit strong { font-size: 20px; }
+      }
+
+      @media (min-width: 700px) {
+        .actions {
+          grid-template-columns: 1fr 1fr;
+        }
+        .actions .btn:last-child:nth-child(odd) {
+          grid-column: 1 / -1;
+        }
+      }
+
+      @media (max-height: 640px) and (max-width: 600px) {
+        #introScreen { align-items: flex-start; padding-top: 8px; }
+        .door-scene  { min-height: 500px; height: 97dvh; }
+        .door-welcome { bottom: 4%; padding: 10px 13px; }
+        .door-om { font-size: 24px; }
+        .door-welcome h2 { margin: 5px 0 2px; }
+        .open-btn { min-height: 42px; }
+      }
+
+      /* ─────────────────────────────────────────────
+         REDUCED MOTION
+      ───────────────────────────────────────────── */
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+        .particle { display: none; }
+        body::before, body::after { animation: none; }
+      }
     </style>
   </head>
 
   <body>
-    <!-- Background decoration -->
-    <div class="particles" id="particles"></div>
 
-    <!-- Sage-green double door intro -->
-    <div id="introScreen" class="door-intro">
+    <!-- ── Floating particles ────────────────────────── -->
+    <div class="particles" id="particles" aria-hidden="true"></div>
+
+    <!-- ── Door intro screen ─────────────────────────── -->
+    <div id="introScreen" class="door-intro" role="dialog" aria-label="Invitation entrance">
       <div class="door-scene">
+
         <div class="door-arch">
-          <div class="garland garland-top">❀ ✿ ❀ ✿ ❀ ✿ ❀</div>
-          <div class="garland garland-left">✿ ❀ ✿ ❀</div>
-          <div class="garland garland-right">❀ ✿ ❀ ✿</div>
+          <div class="garland garland-top" aria-hidden="true">❀ ✿ ❀ ✿ ❀ ✿ ❀</div>
+          <div class="garland garland-left" aria-hidden="true">✿ ❀ ✿ ❀</div>
+          <div class="garland garland-right" aria-hidden="true">❀ ✿ ❀ ✿</div>
+
           <div class="door-frame">
             <div class="door-pair" id="doorPair">
               <div class="door-leaf door-left">
                 <div class="door-inset inset-top"></div>
                 <div class="door-inset inset-bottom"></div>
-                <span class="door-ring"></span><span class="door-pull"></span>
+                <span class="door-ring" aria-hidden="true"></span>
+                <span class="door-pull" aria-hidden="true"></span>
               </div>
               <div class="door-leaf door-right">
                 <div class="door-inset inset-top"></div>
                 <div class="door-inset inset-bottom"></div>
-                <span class="door-ring"></span><span class="door-pull"></span>
+                <span class="door-ring" aria-hidden="true"></span>
+                <span class="door-pull" aria-hidden="true"></span>
               </div>
             </div>
           </div>
-          <div class="door-column column-left"></div>
-          <div class="door-column column-right"></div>
+
+          <div class="door-column column-left"  aria-hidden="true"></div>
+          <div class="door-column column-right" aria-hidden="true"></div>
         </div>
-        <div class="door-planter planter-left">🌿</div>
-        <div class="door-planter planter-right">🌿</div>
+
+        <div class="door-planter planter-left"  aria-hidden="true">🌿</div>
+        <div class="door-planter planter-right" aria-hidden="true">🌿</div>
+
         <div class="door-welcome">
-          <div class="door-om">ॐ</div>
-          <div class="door-kicker">शुभारंभ • A New Beginning</div>
+          <div class="door-om" aria-hidden="true">ॐ</div>
+          <div class="door-kicker">शुभारंभ &bull; A New Beginning</div>
           <h2>आपले सहर्ष स्वागत आहे</h2>
           <p>Bhavesh Parbate &amp; Family invite you to celebrate their new home.</p>
-          <button class="btn open-btn" id="openInvite" type="button">Open Invitation ✨</button>
+          <button class="btn open-btn" id="openInvite" type="button">
+            Open Invitation ✨
+          </button>
           <span class="door-hint">Tap to open the doors</span>
         </div>
+
       </div>
     </div>
 
-    <!-- Local background music from the GitHub repository assets folder -->
+    <!-- ── Background audio ──────────────────────────── -->
     <audio id="bgMusic" loop preload="auto">
       <source src="./assets/shehnai.mp3" type="audio/mpeg" />
-      Your browser does not support HTML audio.
     </audio>
 
-    <!-- Main Invitation -->
-    <main class="page" id="invitation">
+    <!-- ── Main invitation ───────────────────────────── -->
+    <main class="page" id="invitation" aria-label="Housewarming invitation">
       <section class="frame">
         <div class="inner">
-          <span class="corner top-left">✦</span>
-          <span class="corner top-right">✦</span>
-          <span class="corner bottom-left">✦</span>
-          <span class="corner bottom-right">✦</span>
 
-          <div class="floral-canopy" aria-hidden="true">
+          <!-- Corner ornaments -->
+          <span class="corner top-left"    aria-hidden="true">✦</span>
+          <span class="corner top-right"   aria-hidden="true">✦</span>
+          <span class="corner bottom-left" aria-hidden="true">✦</span>
+          <span class="corner bottom-right"aria-hidden="true">✦</span>
+
+          <!-- Top florals -->
+          <div class="floral-row" aria-hidden="true">
             <span>❀</span><span>✿</span><span>❀</span><span>✽</span><span>❀</span>
           </div>
 
-          <div class="motif">✦ ❁ ✦ ❁ ✦</div>
+          <div class="motif" aria-hidden="true">✦ ❁ ✦ ❁ ✦</div>
 
+          <!-- Home emblem SVG -->
           <div class="home-emblem" aria-hidden="true">
-            <svg viewBox="0 0 180 112" role="img" aria-label="Illustration of a welcoming home">
-              <path d="M25 52 L90 10 L155 52" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-              <path d="M38 48 V99 H142 V48" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-              <path d="M73 99 V65 Q90 45 107 65 V99" fill="none" stroke="currentColor" stroke-width="3"/>
-              <circle cx="99" cy="81" r="2" fill="currentColor"/>
-              <path d="M20 54 Q42 67 62 54 Q90 70 118 54 Q139 67 160 54" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M20 54 l-5 -8 m5 8 l7 -8 M62 54 l-5 -8 m5 8 l7 -8 M118 54 l-5 -8 m5 8 l7 -8 M160 54 l-5 -8 m5 8 l7 -8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-              <path d="M53 99 V76 H67 V99 M113 99 V76 H127 V99" fill="none" stroke="currentColor" stroke-width="2"/>
-              <path d="M82 27 q8 -9 16 0 q-8 9 -16 0" fill="none" stroke="currentColor" stroke-width="1.8"/>
+            <svg viewBox="0 0 180 112" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="House illustration">
+              <path d="M25 54 L90 11 L155 54" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M38 50 V100 H142 V50"  fill="none" stroke="currentColor" stroke-width="2.8" stroke-linejoin="round"/>
+              <path d="M73 100 V66 Q90 46 107 66 V100" fill="none" stroke="currentColor" stroke-width="2.8"/>
+              <circle cx="99" cy="82" r="2.5" fill="currentColor"/>
+              <path d="M22 55 Q44 68 64 55 Q90 71 116 55 Q138 68 158 55" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M22 55 l-5 -8 m5 8 l7 -8  M64 55 l-5 -8 m5 8 l7 -8  M116 55 l-5 -8 m5 8 l7 -8  M158 55 l-5 -8 m5 8 l7 -8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M53 100 V77 H67 V100  M113 100 V77 H127 V100" fill="none" stroke="currentColor" stroke-width="2"/>
+              <path d="M83 29 q7 -9 14 0 q-7 9 -14 0" fill="none" stroke="currentColor" stroke-width="1.8"/>
             </svg>
           </div>
 
-          <div class="auspicious-ribbon"><span>✧</span> शुभ गृहप्रवेश <span>✧</span></div>
+          <!-- Auspicious pill -->
+          <div class="auspicious-pill">
+            <span class="dot" aria-hidden="true">✧</span>
+            शुभ गृहप्रवेश
+            <span class="dot" aria-hidden="true">✧</span>
+          </div>
 
+          <!-- Blessing -->
           <div class="om">॥ श्री गणेशाय नमः ॥</div>
-
-          <div class="eyebrow">With Blessings of Lord Ganesha</div>
+          <div class="eyebrow">With the Blessings of Lord Ganesha</div>
 
           <h1>गृहप्रवेश</h1>
-
           <h2>Housewarming Ceremony</h2>
 
           <div class="rule"></div>
 
           <p class="intro">
             नव्या घरात, नव्या स्वप्नांची आणि आनंदाची सुरुवात…
-
-            <br />
-
+            <br /><br />
             With hearts full of joy, we warmly invite you to bless our new home
-            and be part of this special occasion.
+            and be a part of this special occasion.
           </p>
 
-          <div class="name">Bhavesh Parbate &amp; Family</div>
-          <div class="family-caption">cordially invite you to share in the joy of their new home</div>
+          <div class="name-block">
+            <div class="name">Bhavesh Parbate &amp; Family</div>
+            <div class="family-caption">cordially invite you to share in the joy of their new home</div>
+          </div>
 
           <div class="rule"></div>
 
-          <div class="lotus">❀ ❀ ❀</div>
+          <div class="lotus" aria-hidden="true">❀ ❀ ❀</div>
 
           <h2>आपली उपस्थिती प्रार्थनीय आहे</h2>
 
-          <p>
-            Your presence and blessings will make our celebration even more
-            special.
-          </p>
+          <p>Your presence and blessings will make our celebration even more special.</p>
 
-          <!-- Event Details -->
-
+          <!-- Event detail cards -->
           <div class="details">
             <div class="detail">
-              <div class="label">Date • दिनांक</div>
+              <div class="icon" aria-hidden="true">📅</div>
+              <div class="label">Date &bull; दिनांक</div>
               <div class="value">Saturday<br />12 December 2026</div>
             </div>
 
             <div class="detail">
-              <div class="label">Time • वेळ</div>
-              <div class="value">7:00 PM onwards</div>
+              <div class="icon" aria-hidden="true">🕖</div>
+              <div class="label">Time &bull; वेळ</div>
+              <div class="value">7:00 PM<br />onwards</div>
             </div>
 
             <div class="detail address">
-              <div class="label">Venue • स्थळ</div>
-              <div class="value">
-                D-302, Nyati Era,<br />
-                DN Parande Road, Dhanori
-              </div>
+              <div class="icon" aria-hidden="true">📍</div>
+              <div class="label">Venue &bull; स्थळ</div>
+              <div class="value">D-302, Nyati Era,&nbsp; DN Parande Road, Dhanori</div>
             </div>
           </div>
 
           <!-- Countdown -->
-
           <div class="rule"></div>
-
           <div class="eyebrow">Celebration Begins In</div>
 
           <div class="countdown" aria-label="Countdown to the event">
-            <div class="unit">
-              <strong id="days">--</strong>
-              <span>DAYS</span>
-            </div>
-
-            <div class="unit">
-              <strong id="hours">--</strong>
-              <span>HOURS</span>
-            </div>
-
-            <div class="unit">
-              <strong id="minutes">--</strong>
-              <span>MINUTES</span>
-            </div>
-
-            <div class="unit">
-              <strong id="seconds">--</strong>
-              <span>SECONDS</span>
-            </div>
+            <div class="unit"><strong id="days">--</strong><span>Days</span></div>
+            <div class="unit"><strong id="hours">--</strong><span>Hours</span></div>
+            <div class="unit"><strong id="minutes">--</strong><span>Mins</span></div>
+            <div class="unit"><strong id="seconds">--</strong><span>Secs</span></div>
           </div>
 
-          <!-- Actions -->
-
+          <!-- Action buttons -->
           <div class="rule"></div>
 
           <div class="actions">
-            <a
-              class="btn"
-              href="https://maps.app.goo.gl/ui1afXQ3JpwcNg999?g_st=ic"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              📍 Get Directions
+            <a class="btn btn-primary"
+               href="https://maps.app.goo.gl/ui1afXQ3JpwcNg999?g_st=ic"
+               target="_blank" rel="noopener noreferrer">
+              📍&nbsp; Get Directions
             </a>
-
-            <a
-              class="btn secondary"
-              id="rsvp"
-              href="#"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              💬 RSVP on WhatsApp
+            <a class="btn btn-outline" id="rsvp"
+               href="#" target="_blank" rel="noopener noreferrer">
+              💬&nbsp; RSVP on WhatsApp
             </a>
-
-            <button class="btn secondary" id="copyAddress">Copy Address</button>
+            <button class="btn btn-outline" id="copyAddress" type="button">
+              📋&nbsp; Copy Address
+            </button>
           </div>
 
           <div class="rule"></div>
 
-          <div class="lotus">❀</div>
+          <div class="lotus" aria-hidden="true">❀</div>
 
           <p>
             आपल्या आगमनाची आम्ही आतुरतेने वाट पाहत आहोत!
             <br />
-            <span class="small"> We look forward to welcoming you. </span>
+            <small style="font-size:14px; opacity:0.85;">We look forward to welcoming you.</small>
           </p>
 
-          <div class="closing-florals" aria-hidden="true">❀　✿　❀</div>
-
-          <div class="gift-note" role="note" aria-label="Gift preference">
-            <span class="gift-note-flower" aria-hidden="true">❀</span>
-            <span><strong>Note:</strong> Please, no gifts or flowers.</span>
-            <span class="gift-note-flower" aria-hidden="true">❀</span>
+          <!-- Closing florals -->
+          <div class="floral-row" style="margin: 18px auto 6px; font-size: clamp(20px,4.5vw,26px);" aria-hidden="true">
+            <span>❀</span><span>✿</span><span>❀</span>
           </div>
 
-          <div class="motif">॥ शुभम भवतु ॥</div>
+          <!-- Gift note -->
+          <div class="gift-note" role="note" aria-label="Gift preference">
+            <span class="gift-note-icon" aria-hidden="true">❀</span>
+            <span><strong>Note:</strong> Please, no gifts or flowers.</span>
+            <span class="gift-note-icon" aria-hidden="true">❀</span>
+          </div>
+
+          <div class="motif" style="margin: 14px 0 10px;" aria-hidden="true">॥ शुभम भवतु ॥</div>
 
           <div class="footer">
-            With Love,<br />
+            With Love,
             <strong>Bhavesh Parbate &amp; Family</strong>
           </div>
+
         </div>
       </section>
     </main>
 
-    <!-- Music Toggle -->
-    <button
-      class="btn music-btn"
-      id="musicToggle"
-      type="button"
-      aria-label="Play background music"
-      aria-pressed="false"
-      hidden
-    >
+    <!-- Music toggle (shown after door opens) -->
+    <button class="btn music-btn" id="musicToggle" type="button"
+            aria-label="Play background music" aria-pressed="false" hidden>
       <span class="music-note" aria-hidden="true">♫</span>
       <span id="musicText">Play Music</span>
     </button>
 
-
     <script>
-      // ================================
-      // GOLDEN PARTICLES
-      // ================================
-
-      const particles = document.getElementById("particles");
-
-      for (let i = 0; i < 22; i++) {
-        const particle = document.createElement("span");
-
-        particle.className = "particle";
-        particle.style.left = Math.random() * 100 + "%";
-        particle.style.animationDuration = 8 + Math.random() * 12 + "s";
-        particle.style.animationDelay = Math.random() * 12 + "s";
-
-        particles.appendChild(particle);
+      /* ── Particles ───────────────────────────────── */
+      const particlesEl = document.getElementById("particles");
+      for (let i = 0; i < 24; i++) {
+        const p = document.createElement("span");
+        p.className = "particle";
+        p.style.cssText = `
+          left: ${Math.random() * 100}%;
+          animation-duration: ${9 + Math.random() * 13}s;
+          animation-delay: ${Math.random() * 14}s;
+          width:  ${2 + Math.random() * 2.5}px;
+          height: ${2 + Math.random() * 2.5}px;
+        `;
+        particlesEl.appendChild(p);
       }
 
-      // ================================
-      // COUNTDOWN
-      // ================================
-
+      /* ── Countdown ───────────────────────────────── */
       const eventDate = new Date("2026-12-12T19:00:00+05:30");
+
+      function pad(n) { return String(n).padStart(2, "0"); }
 
       function updateCountdown() {
         const diff = eventDate.getTime() - Date.now();
-
         if (diff <= 0) {
-          document.querySelector(".countdown").innerHTML = `
-      <p>
-        आजचा आनंदाचा दिवस! स्वागत आहे!
-        <br>
-        Today is the day — welcome!
-      </p>
-    `;
-
+          document.querySelector(".countdown").innerHTML =
+            `<p style="grid-column:1/-1;text-align:center;font-size:17px;color:#2e4c28;">
+              आजचा आनंदाचा दिवस! स्वागत आहे! 🎉
+            </p>`;
           return;
         }
-
-        const days = Math.floor(diff / 86400000);
-        const hours = Math.floor((diff % 86400000) / 3600000);
-        const minutes = Math.floor((diff % 3600000) / 60000);
-        const seconds = Math.floor((diff % 60000) / 1000);
-
-        document.getElementById("days").textContent = days;
-
-        document.getElementById("hours").textContent = String(hours).padStart(
-          2,
-          "0",
-        );
-
-        document.getElementById("minutes").textContent = String(
-          minutes,
-        ).padStart(2, "0");
-
-        document.getElementById("seconds").textContent = String(
-          seconds,
-        ).padStart(2, "0");
+        document.getElementById("days").textContent    = Math.floor(diff / 86400000);
+        document.getElementById("hours").textContent   = pad(Math.floor((diff % 86400000) / 3600000));
+        document.getElementById("minutes").textContent = pad(Math.floor((diff % 3600000) / 60000));
+        document.getElementById("seconds").textContent = pad(Math.floor((diff % 60000) / 1000));
       }
 
       updateCountdown();
       setInterval(updateCountdown, 1000);
 
-      // ================================
-      // INVITATION OPEN + LOCAL BACKGROUND MUSIC
-      // ================================
-
-      const openInvite = document.getElementById("openInvite");
-      const introScreen = document.getElementById("introScreen");
-      const invitation = document.getElementById("invitation");
-      const bgMusic = document.getElementById("bgMusic");
+      /* ── Music helpers ───────────────────────────── */
+      const bgMusic     = document.getElementById("bgMusic");
       const musicToggle = document.getElementById("musicToggle");
-      const musicText = document.getElementById("musicText");
+      const musicText   = document.getElementById("musicText");
 
-      function updateMusicButton(isPlaying) {
-        musicText.textContent = isPlaying ? "Music On" : "Music Off";
-        musicToggle.classList.toggle("playing", isPlaying);
-        musicToggle.setAttribute(
-          "aria-label",
-          isPlaying ? "Pause background music" : "Play background music"
-        );
-        musicToggle.setAttribute("aria-pressed", String(isPlaying));
+      function setMusicState(playing) {
+        musicText.textContent = playing ? "Music On" : "Music Off";
+        musicToggle.classList.toggle("playing", playing);
+        musicToggle.setAttribute("aria-pressed", String(playing));
+        musicToggle.setAttribute("aria-label", playing ? "Pause background music" : "Play background music");
       }
 
-      async function playMusic() {
+      async function tryPlay() {
         try {
           await bgMusic.play();
-          updateMusicButton(true);
-        } catch (error) {
-          updateMusicButton(false);
+          setMusicState(true);
+        } catch {
+          setMusicState(false);
           musicText.textContent = "Tap to Play";
-          console.warn(
-            "Background music could not start. Check that ./assets/shehnai.mp3 exists and is a valid MP3 file.",
-            error
-          );
         }
       }
 
-      openInvite.addEventListener("click", async () => {
-        const doorPair = document.getElementById("doorPair");
-        openInvite.disabled = true;
-        openInvite.textContent = "Welcome...";
+      bgMusic.addEventListener("play",  () => setMusicState(true));
+      bgMusic.addEventListener("pause", () => setMusicState(false));
+      bgMusic.addEventListener("ended", () => setMusicState(false));
+      bgMusic.addEventListener("error", () => { setMusicState(false); musicText.textContent = "No Audio"; });
+
+      musicToggle.addEventListener("click", async () => {
+        if (bgMusic.paused) await tryPlay(); else { bgMusic.pause(); setMusicState(false); }
+      });
+
+      /* ── Door open ───────────────────────────────── */
+      const openBtn    = document.getElementById("openInvite");
+      const introScreen= document.getElementById("introScreen");
+      const invitation = document.getElementById("invitation");
+      const doorPair   = document.getElementById("doorPair");
+
+      openBtn.addEventListener("click", async () => {
+        openBtn.disabled = true;
+        openBtn.textContent = "Welcome…";
         doorPair.classList.add("open");
 
-        // Let both door leaves swing open before revealing the invitation.
-        window.setTimeout(() => {
+        setTimeout(() => {
           introScreen.classList.add("hide");
           invitation.classList.add("show");
           musicToggle.hidden = false;
-        }, 1050);
+        }, 1100);
 
-        // Start music from the user's tap (required by mobile browsers).
-        await playMusic();
+        await tryPlay();
       });
 
-      musicToggle.addEventListener("click", async () => {
-        if (bgMusic.paused) {
-          await playMusic();
-        } else {
-          bgMusic.pause();
-          updateMusicButton(false);
-        }
-      });
-
-      bgMusic.addEventListener("play", () => updateMusicButton(true));
-      bgMusic.addEventListener("pause", () => updateMusicButton(false));
-      bgMusic.addEventListener("ended", () => updateMusicButton(false));
-
-      bgMusic.addEventListener("error", () => {
-        updateMusicButton(false);
-        musicText.textContent = "Music Unavailable";
-        console.error("Could not load ./assets/shehnai.mp3. Verify the file name and path.");
-      });
-
-      // ================================
-      // WHATSAPP RSVP
-      // ================================
-
+      /* ── WhatsApp RSVP ───────────────────────────── */
       const msg = encodeURIComponent(
-        "Namaskar! I would love to attend the housewarming ceremony of Bhavesh Parbate & Family on 12 December 2026 at 7:00 PM. शुभेच्छा!",
+        "Namaskar! I would love to attend the Griha Pravesh of Bhavesh Parbate & Family on 12 December 2026 at 7:00 PM. शुभेच्छा! 🙏"
       );
-
       document.getElementById("rsvp").href = "https://wa.me/?text=" + msg;
 
-      // ================================
-      // COPY ADDRESS
-      // ================================
-
-      document
-        .getElementById("copyAddress")
-        .addEventListener("click", async () => {
-          const address = "D-302, Nyati Era, DN Parande Road, Dhanori";
-
-          const btn = document.getElementById("copyAddress");
-
-          try {
-            await navigator.clipboard.writeText(address);
-            btn.textContent = "✓ Address Copied";
-          } catch (error) {
-            btn.textContent = address;
-          }
-
-          setTimeout(() => {
-            btn.textContent = "Copy Address";
-          }, 2500);
-        });
+      /* ── Copy address ────────────────────────────── */
+      const copyBtn = document.getElementById("copyAddress");
+      copyBtn.addEventListener("click", async () => {
+        const address = "D-302, Nyati Era, DN Parande Road, Dhanori";
+        try {
+          await navigator.clipboard.writeText(address);
+          copyBtn.textContent = "✓ Address Copied!";
+        } catch {
+          copyBtn.textContent = address;
+        }
+        setTimeout(() => { copyBtn.innerHTML = "📋&nbsp; Copy Address"; }, 2800);
+      });
     </script>
   </body>
 </html>
